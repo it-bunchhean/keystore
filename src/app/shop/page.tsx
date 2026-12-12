@@ -5,7 +5,8 @@ import { productService } from "@/services";
 
 export const metadata: Metadata = {
   title: "Shop",
-  description: "Browse the full KeyStore collection of premium mechanical keyboards.",
+  description:
+    "Browse the full KeyStore collection of premium mechanical keyboards.",
 };
 
 export default async function ShopPage() {

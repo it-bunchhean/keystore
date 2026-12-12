@@ -31,7 +31,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const related = all.filter((item) => item.id !== product.id).slice(0, 3);
 
   return (
-    <div className="container pb-24 pt-8 sm:pt-12">
+    <div className="container pb-24 pt-12 sm:pt-20">
       <nav aria-label="Breadcrumb" className="mb-8 text-sm text-muted-foreground">
         <ol className="flex items-center gap-1.5">
           <li>
@@ -50,7 +50,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
       <ProductDetail product={product} />
 
-      <section aria-labelledby="related-heading" className="mt-28">
+      <section aria-labelledby="related-heading" className="mt-24">
         <h2
           id="related-heading"
           className="mb-8 text-2xl font-medium tracking-tightest"

@@ -28,6 +28,8 @@ export interface Product {
   price: number;
   layout: KeyboardLayout;
   switchType: SwitchType;
+  /** Product photography paths relative to `/public`; the first one is the primary image. */
+  images: string[];
   colorways: Colorway[];
   highlights: string[];
   specs: ProductSpec[];

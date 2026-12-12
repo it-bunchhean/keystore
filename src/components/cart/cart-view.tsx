@@ -34,7 +34,7 @@ export function CartView({ products }: { products: Product[] }) {
 
   if (detailed.length === 0) {
     return (
-      <div className="flex flex-col items-center rounded-xl border border-dashed border-border px-6 py-24 text-center">
+      <div className="flex flex-col items-center rounded-2xl border border-dashed border-border px-6 py-24 text-center">
         <span className="flex size-12 items-center justify-center rounded-full bg-surface">
           <ShoppingBag className="size-5" aria-hidden="true" />
         </span>
@@ -75,12 +75,14 @@ export function CartView({ products }: { products: Product[] }) {
             >
               <Link
                 href={`/shop/${product.slug}`}
-                className="w-28 shrink-0 overflow-hidden rounded-lg sm:w-36"
+                className="w-28 shrink-0 overflow-hidden rounded-none sm:w-36"
               >
                 <KeyboardImage
                   layout={product.layout}
                   colorway={colorway}
+                  src={product.images[0]}
                   title={`${product.name} in ${colorway.name}`}
+                  sizes="(min-width: 640px) 144px, 112px"
                   className="aspect-square"
                 />
               </Link>
@@ -131,7 +133,7 @@ export function CartView({ products }: { products: Product[] }) {
 
       <aside
         aria-labelledby="summary-heading"
-        className="h-fit rounded-xl border border-border p-6 shadow-soft lg:sticky lg:top-24"
+        className="h-fit rounded-none border border-border p-6 shadow-soft lg:sticky lg:top-24"
       >
         <h2 id="summary-heading" className="font-medium">
           Order summary

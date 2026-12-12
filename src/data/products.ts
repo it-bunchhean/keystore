@@ -82,6 +82,7 @@ export const products: Product[] = [
     price: 129,
     layout: "65%",
     switchType: "Linear",
+    images: ["/uploads/image copy 2.png"],
     colorways: [colorways.paper, colorways.graphite, colorways.panda],
     highlights: [
       "Gasket-mounted aluminum case",
@@ -114,6 +115,7 @@ export const products: Product[] = [
     price: 189,
     layout: "75%",
     switchType: "Tactile",
+    images: ["/uploads/image copy.png", "/uploads/image copy 3.png"],
     colorways: [colorways.graphite, colorways.paper, colorways.midnight],
     highlights: [
       "Rotary knob with programmable press",
@@ -146,6 +148,7 @@ export const products: Product[] = [
     price: 159,
     layout: "60%",
     switchType: "Clicky",
+    images: ["/uploads/image copy 2.png"],
     colorways: [colorways.frost, colorways.paper],
     highlights: [
       "Just 0.9 kg with a slim aluminum case",
@@ -177,6 +180,7 @@ export const products: Product[] = [
     price: 219,
     layout: "75%",
     switchType: "Linear",
+    images: ["/uploads/image copy 4.png", "/uploads/image copy 3.png"],
     colorways: [colorways.onyx, colorways.graphite],
     highlights: [
       "Foam, silicone, and PET sound stack",
@@ -209,6 +213,7 @@ export const products: Product[] = [
     price: 169,
     layout: "65%",
     switchType: "Tactile",
+    images: ["/uploads/image copy 2.png"],
     colorways: [colorways.sand, colorways.paper],
     highlights: [
       "Warm sand anodized finish",
@@ -240,6 +245,7 @@ export const products: Product[] = [
     price: 239,
     layout: "75%",
     switchType: "Linear",
+    images: ["/uploads/image.png", "/uploads/image copy 4.png"],
     colorways: [colorways.midnight, colorways.onyx],
     highlights: [
       "Brass accent weight and knob",

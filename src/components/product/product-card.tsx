@@ -12,14 +12,15 @@ export function ProductCard({ product }: { product: Product }) {
     <article className="group">
       <Link
         href={`/shop/${product.slug}`}
-        className="block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        className="block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
       >
-        <div className="relative overflow-hidden rounded-xl">
+        <div className="relative overflow-hidden rounded-none">
           <KeyboardImage
             layout={product.layout}
             colorway={colorway}
+            src={product.images[0]}
             title={`${product.name} in ${colorway.name}`}
-            className="aspect-square"
+            className="aspect-[4/3] sm:aspect-square"
             interactive
           />
           {(product.badge || !product.inStock) && (

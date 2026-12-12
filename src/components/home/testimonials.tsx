@@ -29,11 +29,12 @@ export function Testimonials({ testimonials, products }: TestimonialsProps) {
 
           return (
             <li key={testimonial.id}>
-              <figure className="flex h-full flex-col overflow-hidden rounded-xl border border-border shadow-soft transition-shadow duration-300 hover:shadow-lift">
+              <figure className="flex h-full flex-col overflow-hidden rounded-2xl border border-border shadow-soft transition-shadow duration-300 hover:shadow-lift">
                 {product && colorway && (
                   <KeyboardImage
                     layout={product.layout}
                     colorway={colorway}
+                    src={product.images[0]}
                     title={`${product.name} keyboard`}
                     className="aspect-[4/3]"
                   />

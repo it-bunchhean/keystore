@@ -35,16 +35,30 @@ export function ProductDetail({ product }: { product: Product }) {
         <KeyboardImage
           layout={product.layout}
           colorway={colorway}
+          src={product.images[0]}
           title={`${product.name} in ${colorway.name}`}
-          className="aspect-[5/4] rounded-xl"
+          priority
+          sizes="(min-width: 1024px) 56vw, 100vw"
+          className="aspect-[5/4] rounded-none"
         />
-        <KeyboardImage
-          layout={product.layout}
-          colorway={colorway}
-          view="flat"
-          title={`${product.name} top view`}
-          className="aspect-[16/7] rounded-xl"
-        />
+        {product.images[1] ? (
+          <KeyboardImage
+            layout={product.layout}
+            colorway={colorway}
+            src={product.images[1]}
+            title={`${product.name} side view`}
+            sizes="(min-width: 1024px) 56vw, 100vw"
+            className="aspect-[16/7] rounded-none"
+          />
+        ) : (
+          <KeyboardImage
+            layout={product.layout}
+            colorway={colorway}
+            view="flat"
+            title={`${product.name} top view`}
+            className="aspect-[16/7] rounded-none"
+          />
+        )}
       </div>
 
       <div className="lg:sticky lg:top-24 lg:self-start">
@@ -88,6 +102,7 @@ export function ProductDetail({ product }: { product: Product }) {
             />
             <Button
               size="lg"
+              variant="outline"
               className="flex-1"
               disabled={!product.inStock}
               onClick={() => {
