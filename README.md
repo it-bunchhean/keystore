@@ -88,9 +88,9 @@ keystore/
 
 Pages are async server components that fetch through `@/services`. The services module exports implementations of the interfaces in `src/services/contracts.ts`, selected by `NEXT_PUBLIC_USE_MOCKS`. Components never import mock data directly, so replacing mocks with the real API requires no UI changes.
 
-## Replacing the illustrations
+## Product photography
 
-There are no photographic assets in this project. Keyboards are drawn as SVG by `src/components/keyboard/keyboard-illustration.tsx` (colors come from each product's colorways). When you have real photography, swap the internals of `KeyboardImage` for `next/image`, keep the gray `bg-stage` frame and aspect ratios, and add image paths to the `Product` type.
+Each product lists its photography in the `images` array on the `Product` type (`src/data/products.ts`), using paths relative to `/public`. `KeyboardImage` renders the first image as the primary photo and falls back to the SVG illustration in `src/components/keyboard/keyboard-illustration.tsx` when a product has no photos. To add imagery, drop the files into `public/uploads/` and reference them from the product; keep the gray `bg-stage` frame and aspect ratios so cards stay aligned.
 
 ## Connecting the Spring Boot backend
 

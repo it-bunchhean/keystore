@@ -46,8 +46,8 @@ const config: Config = {
         sm: "calc(var(--radius) - 4px)",
       },
       boxShadow: {
-        soft: "0 1px 2px rgba(15, 15, 15, 0.04), 0 8px 24px -12px rgba(15, 15, 15, 0.12)",
-        lift: "0 2px 4px rgba(15, 15, 15, 0.05), 0 18px 40px -16px rgba(15, 15, 15, 0.22)",
+        soft: "0 1px 2px rgba(15, 15, 15, 0.025), 0 12px 32px -16px rgba(15, 15, 15, 0.12)",
+        lift: "0 2px 4px rgba(15, 15, 15, 0.035), 0 20px 44px -18px rgba(15, 15, 15, 0.17)",
       },
       letterSpacing: {
         tightest: "-0.035em",

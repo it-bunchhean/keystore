@@ -32,7 +32,7 @@ export function QuickAddButton({ product }: { product: Product }) {
           : `${product.name} is sold out`
       }
       className={cn(
-        "flex size-9 shrink-0 items-center justify-center rounded-lg bg-foreground text-background transition-all duration-200 hover:bg-foreground/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:scale-95 disabled:cursor-not-allowed disabled:opacity-30",
+        "flex size-9 shrink-0 items-center justify-center rounded-none bg-white text-black transition-all duration-200focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:scale-95 disabled:cursor-not-allowed disabled:opacity-30",
       )}
     >
       {added ? <Check className="size-4" /> : <ShoppingBag className="size-4" />}

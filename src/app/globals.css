@@ -4,10 +4,10 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
+    --background: 40 20% 99.5%;
     --foreground: 0 0% 6%;
     --surface: 40 10% 96.5%;
-    --stage: 0 0% 90.5%;
+    --stage: 40 5% 91%;
     --ink: 0 0% 4%;
     --primary: 0 0% 6%;
     --primary-foreground: 0 0% 100%;
@@ -17,10 +17,10 @@
     --muted-foreground: 0 0% 42%;
     --accent: 40 8% 93%;
     --accent-foreground: 0 0% 9%;
-    --border: 0 0% 90%;
+    --border: 40 5% 88%;
     --input: 0 0% 88%;
     --ring: 0 0% 6%;
-    --radius: 0.75rem;
+    --radius: 1rem;
   }
 
   * {

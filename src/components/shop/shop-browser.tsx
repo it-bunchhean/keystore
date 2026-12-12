@@ -43,7 +43,7 @@ function FilterChips<T extends string>({
               aria-pressed={active}
               onClick={() => onChange(active ? null : option)}
               className={cn(
-                "rounded-full border px-4 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                "rounded-none border px-4 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                 active
                   ? "border-foreground bg-foreground text-background"
                   : "border-border hover:border-foreground/60",
@@ -81,7 +81,7 @@ export function ShopBrowser({ products }: { products: Product[] }) {
 
   return (
     <div>
-      <div className="flex flex-col gap-6 border-y border-border py-6 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex flex-col gap-6 border-b border-border py-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="flex flex-col gap-6 sm:flex-row sm:gap-10">
           <FilterChips
             label="Layout"
@@ -109,7 +109,7 @@ export function ShopBrowser({ products }: { products: Product[] }) {
               id="shop-sort"
               value={sort}
               onChange={(event) => setSort(event.target.value as ProductSort)}
-              className="h-10 rounded-lg border border-input bg-background px-3 text-sm focus-visible:border-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+              className="h-10 rounded-none border border-input bg-background px-3 text-sm focus-visible:border-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
             >
               {sortOptions.map((option) => (
                 <option key={option.value} value={option.value}>
@@ -140,7 +140,7 @@ export function ShopBrowser({ products }: { products: Product[] }) {
         {visible.length > 0 ? (
           <ProductGrid products={visible} />
         ) : (
-          <div className="rounded-xl border border-dashed border-border py-20 text-center">
+          <div className="rounded-2xl border border-dashed border-border py-20 text-center">
             <p className="font-medium">No keyboards match these filters.</p>
             <p className="mt-2 text-sm text-muted-foreground">
               Try removing a filter to see the full collection.

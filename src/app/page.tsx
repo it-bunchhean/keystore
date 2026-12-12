@@ -30,7 +30,7 @@ export default async function HomePage() {
       <Hero product={heroProduct} colorway={heroColorway} />
       <BrandIntro />
       <FeaturedCollection products={products} />
-      <Testimonials testimonials={testimonials} products={products} />
+      {/* <Testimonials testimonials={testimonials} products={products} /> */}
       <FinalCta product={ctaProduct} colorway={ctaColorway} />
     </>
   );

@@ -24,7 +24,7 @@ export function ColorwayPicker({ colorways, value, onChange }: ColorwayPickerPro
             aria-label={colorway.name}
             onClick={() => onChange(colorway.id)}
             className={cn(
-              "group flex items-center gap-2.5 rounded-lg border px-3 py-2 text-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+              "group flex items-center gap-2.5 rounded-none border px-3 py-2 text-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
               selected
                 ? "border-foreground shadow-soft"
                 : "border-border hover:border-foreground/50",
