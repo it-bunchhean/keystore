@@ -19,7 +19,7 @@ export function Hero({ product, colorway }: HeroProps) {
   });
 
   return (
-    <section aria-labelledby="hero-heading" className="pt-24 sm:pt-24">
+    <section aria-labelledby="hero-heading" className="pt-10 sm:pt-24">
       <div className="container">
         <div className="flex flex-col gap-4 items-center lg:items-center mb-24">
           <div className="">

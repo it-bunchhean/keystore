@@ -197,7 +197,7 @@ export function SiteHeader() {
                   setOpen(false);
                   setAuthMode("login");
                 }}
-                className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                className="text-sm text-muted-foreground transition-colors hover:text-foreground hover:underline underline-offset-4" 
               >
                 Sign in
               </button>
@@ -207,7 +207,7 @@ export function SiteHeader() {
                   setOpen(false);
                   setAuthMode("register");
                 }}
-                className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                className="text-sm text-muted-foreground transition-colors hover:text-foreground hover:underline underline-offset-4"
               >
                 Register
               </button>
