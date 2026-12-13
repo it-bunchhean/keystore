@@ -38,10 +38,10 @@ export function NewsletterForm() {
   if (status === "success") {
     return (
       <p
-        className="flex items-center gap-2 text-sm text-white"
+        className="flex items-center text-foreground gap-2 text-sm"
         role="status"
       >
-        <Check className="size-4" aria-hidden="true" />
+        <Check className="size-4 " aria-hidden="true" />
         Thanks for subscribing. Check your inbox.
       </p>
     );

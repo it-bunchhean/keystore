@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Menu, ShoppingBag, X } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Menu, Search, ShoppingBag, X } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { AuthDialog } from "@/components/auth/auth-dialog";
 import { type AuthMode } from "@/components/auth/auth-form";
@@ -11,20 +12,28 @@ import { navLinks } from "@/data/site-content";
 import { useCart } from "@/hooks/use-cart";
 
 export function SiteHeader() {
+  const router = useRouter();
   const [open, setOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [query, setQuery] = useState("");
   const [scrolled, setScrolled] = useState(false);
   const [authMode, setAuthMode] = useState<AuthMode | null>(null);
   const navRef = useRef<HTMLElement>(null);
+  const searchRef = useRef<HTMLDivElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const { itemCount, hydrated } = useCart();
 
   useEffect(() => {
-    if (!open) return;
+    if (!open && !searchOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpen(false);
+        setSearchOpen(false);
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open]);
+  }, [open, searchOpen]);
 
   useEffect(() => {
     const nav = navRef.current;
@@ -37,11 +46,40 @@ export function SiteHeader() {
   }, [open]);
 
   useEffect(() => {
+    const panel = searchRef.current;
+    if (!panel) return;
+    if (searchOpen) {
+      panel.removeAttribute("inert");
+      searchInputRef.current?.focus();
+    } else {
+      panel.setAttribute("inert", "");
+    }
+  }, [searchOpen]);
+
+  useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  const toggleMenu = () => {
+    setOpen((value) => !value);
+    setSearchOpen(false);
+  };
+
+  const toggleSearch = () => {
+    setSearchOpen((value) => !value);
+    setOpen(false);
+  };
+
+  const submitSearch = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const trimmed = query.trim();
+    if (!trimmed) return;
+    setSearchOpen(false);
+    router.push(`/shop?q=${encodeURIComponent(trimmed)}`);
+  };
 
   return (
     <header
@@ -55,7 +93,7 @@ export function SiteHeader() {
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="site-menu"
-            onClick={() => setOpen((value) => !value)}
+            onClick={toggleMenu}
           >
             {open ? <X /> : <Menu />}
           </Button>
@@ -64,15 +102,29 @@ export function SiteHeader() {
         <Logo />
 
         <div className="flex items-center justify-end gap-2">
+          <Button
+            type="button"
+            variant="default"
+            size="icon"
+            aria-label={searchOpen ? "Close search" : "Open search"}
+            aria-expanded={searchOpen}
+            aria-controls="site-search"
+            onClick={toggleSearch}
+          >
+            {searchOpen ? <X className="size-5" /> : <Search className="size-5" />}
+          </Button>
+
           <Button asChild variant="default" size="icon" className="relative">
             <Link
               href="/cart"
               aria-label={`Cart${hydrated && itemCount > 0 ? `, ${itemCount} items` : ""}`}
+              className="relative"
             >
-              <ShoppingBag />
+              <ShoppingBag className="size-5" />
+
               {hydrated && itemCount > 0 && (
-                <span className="absolute right-3 top-3 inline-flex size-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                  {itemCount}
+                <span className="absolute -right-1 -top-1 flex size-5 items-center justify-center rounded-full bg-destructive text-[10px] font-semibold text-destructive-foreground ring-2 ring-background">
+                  {itemCount > 99 ? "99+" : itemCount}
                 </span>
               )}
             </Link>
@@ -82,6 +134,37 @@ export function SiteHeader() {
               Register
             </Button>
           </div>
+        </div>
+      </div>
+
+      <div
+        className={`grid transition-[grid-template-rows] duration-300 ease-out ${searchOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+      >
+        <div
+          id="site-search"
+          ref={searchRef}
+          aria-hidden={!searchOpen}
+          className={`min-h-0 overflow-hidden border-t bg-background ${searchOpen ? "border-border" : "border-transparent"}`}
+        >
+          <form
+            role="search"
+            onSubmit={submitSearch}
+            className="container flex items-center gap-3 py-3"
+          >
+            <Search className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+            <input
+              ref={searchInputRef}
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search keyboards, switches, keycaps…"
+              aria-label="Search products"
+              className="h-10 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+            />
+            <Button type="submit" disabled={!query.trim()}>
+              Search
+            </Button>
+          </form>
         </div>
       </div>
 

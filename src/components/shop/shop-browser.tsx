@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { ProductGrid } from "@/components/product/product-grid";
 import { Button } from "@/components/ui/button";
+import { Slider } from "@/components/ui/slider";
 import { cn } from "@/lib/utils";
 import type { KeyboardLayout, Product, ProductSort, SwitchType } from "@/types";
 
@@ -14,6 +15,14 @@ const sortOptions: { value: ProductSort; label: string }[] = [
   { value: "price-desc", label: "Price: high to low" },
   { value: "rating", label: "Top rated" },
 ];
+
+const PRICE_STEP = 5;
+
+const currency = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  maximumFractionDigits: 0,
+});
 
 interface FilterChipsProps<T extends string> {
   label: string;
@@ -58,16 +67,74 @@ function FilterChips<T extends string>({
   );
 }
 
+interface PriceFilterProps {
+  bounds: [number, number];
+  value: [number, number];
+  onChange: (value: [number, number]) => void;
+}
+
+function PriceFilter({ bounds, value, onChange }: PriceFilterProps) {
+  const [min, max] = bounds;
+
+  return (
+    <fieldset className="w-full min-w-0 sm:w-72">
+      <legend className="mb-2 flex w-full items-baseline justify-between text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground">
+        <span>Price</span>
+        <span className="font-normal normal-case tracking-normal text-foreground">
+          {currency.format(value[0])} – {currency.format(value[1])}
+        </span>
+      </legend>
+      <Slider
+        min={min}
+        max={max}
+        step={PRICE_STEP}
+        value={value}
+        minStepsBetweenThumbs={1}
+        onValueChange={(next) => onChange([next[0], next[1]])}
+        aria-label="Price range"
+        className="py-2"
+      />
+      <div className="mt-1 flex justify-between text-xs text-muted-foreground">
+        <span>{currency.format(min)}</span>
+        <span>{currency.format(max)}</span>
+      </div>
+    </fieldset>
+  );
+}
+
 export function ShopBrowser({ products }: { products: Product[] }) {
   const [layout, setLayout] = useState<KeyboardLayout | null>(null);
   const [switchType, setSwitchType] = useState<SwitchType | null>(null);
   const [sort, setSort] = useState<ProductSort>("featured");
+  // null means "no price filter" (full range)
+  const [priceRange, setPriceRange] = useState<[number, number] | null>(null);
+
+  // Full price range of the catalog, rounded to the slider step
+  const priceBounds = useMemo<[number, number]>(() => {
+    if (products.length === 0) return [0, 0];
+    const prices = products.map((product) => product.price);
+    return [
+      Math.floor(Math.min(...prices) / PRICE_STEP) * PRICE_STEP,
+      Math.ceil(Math.max(...prices) / PRICE_STEP) * PRICE_STEP,
+    ];
+  }, [products]);
+
+  const canFilterPrice = priceBounds[0] < priceBounds[1];
+  const activePrice = priceRange ?? priceBounds;
+  const priceActive =
+    canFilterPrice &&
+    priceRange !== null &&
+    (priceRange[0] > priceBounds[0] || priceRange[1] < priceBounds[1]);
 
   const visible = useMemo(() => {
+    const [minPrice, maxPrice] = priceRange ?? priceBounds;
+
     const filtered = products.filter(
       (product) =>
         (!layout || product.layout === layout) &&
-        (!switchType || product.switchType === switchType),
+        (!switchType || product.switchType === switchType) &&
+        product.price >= minPrice &&
+        product.price <= maxPrice,
     );
 
     const sorted = [...filtered];
@@ -75,26 +142,36 @@ export function ShopBrowser({ products }: { products: Product[] }) {
     if (sort === "price-desc") sorted.sort((a, b) => b.price - a.price);
     if (sort === "rating") sorted.sort((a, b) => b.rating - a.rating);
     return sorted;
-  }, [products, layout, switchType, sort]);
+  }, [products, layout, switchType, sort, priceRange, priceBounds]);
 
-  const hasFilters = layout !== null || switchType !== null;
+  const hasFilters = layout !== null || switchType !== null || priceActive;
 
   return (
     <div>
       <div className="flex flex-col gap-6 border-b border-border py-6 lg:flex-row lg:items-end lg:justify-between">
-        <div className="flex flex-col gap-6 sm:flex-row sm:gap-10">
-          <FilterChips
-            label="Layout"
-            options={layouts}
-            value={layout}
-            onChange={setLayout}
-          />
-          <FilterChips
-            label="Switch"
-            options={switches}
-            value={switchType}
-            onChange={setSwitchType}
-          />
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:gap-10">
+          <div className="flex flex-col gap-6 sm:flex-row sm:gap-10">
+            <FilterChips
+              label="Layout"
+              options={layouts}
+              value={layout}
+              onChange={setLayout}
+            />
+            <FilterChips
+              label="Switch"
+              options={switches}
+              value={switchType}
+              onChange={setSwitchType}
+            />
+          </div>
+
+          {canFilterPrice && (
+            <PriceFilter
+              bounds={priceBounds}
+              value={activePrice}
+              onChange={setPriceRange}
+            />
+          )}
         </div>
 
         <div className="flex items-end gap-3">
@@ -124,6 +201,7 @@ export function ShopBrowser({ products }: { products: Product[] }) {
               onClick={() => {
                 setLayout(null);
                 setSwitchType(null);
+                setPriceRange(null);
               }}
             >
               Clear
