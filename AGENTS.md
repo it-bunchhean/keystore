@@ -6,7 +6,7 @@ Instructions for AI coding agents (Claude Code, Codex, Cursor, etc.) working in 
 
 KeyStore is a premium, minimalist mechanical keyboard storefront. This repository contains **the frontend only**. A Spring Boot backend is being built separately and does not exist yet, so every feature that needs data runs on typed mock data behind a service layer.
 
-Scope of this repo: homepage, shop listing, product details, cart, login, register.
+Scope of this repo: homepage, shop listing, product details, cart, login, register, and the admin dashboard (`/admin`).
 
 Hard rules:
 
@@ -19,8 +19,10 @@ Hard rules:
 ```
 src/
 ├── app/            Routes (Next.js App Router). Thin: fetch via services, compose components.
+│   ├── (store)/    Storefront route group with the public header/footer layout.
+│   └── admin/      Admin route group with its own gate, sidebar, and dashboard pages.
 ├── components/
-│   ├── ui/         shadcn-style primitives (Button, Input, Label, Badge). No business logic.
+│   ├── ui/         shadcn-style primitives (Button, Input, Label, Badge, Select). No business logic.
 │   ├── layout/     Header, footer, section heading.
 │   ├── brand/      Logo.
 │   ├── keyboard/   SVG keyboard renderer + the gray "photo stage" frame.
@@ -28,12 +30,13 @@ src/
 │   ├── product/    Card, grid, detail, colorway picker, quantity stepper.
 │   ├── shop/       Filter + sort browser.
 │   ├── cart/       Cart view.
-│   └── auth/       Auth form + shell.
+│   ├── auth/       Auth form + shell.
+│   └── admin/      Admin shell, session gate, overview, orders, inventory, customers.
 ├── hooks/          Client hooks (`use-cart` — context + localStorage).
 ├── services/       Contracts + Spring Boot placeholders + the mock/real switch.
 ├── data/           Mock data and mock service implementations. Isolated.
-├── types/          Shared domain types.
-└── lib/            Pure helpers: cn, formatPrice, env, color, keyboard layouts.
+├── types/          Shared domain types (including `admin.ts`).
+└── lib/            Pure helpers: cn, formatPrice/dates, env, color, keyboard layouts, admin labels.
 ```
 
 Data flow:
@@ -43,7 +46,7 @@ page (server component) ──► services/index.ts ──► mock-services (dat
                                              └──► services/api/*.api.ts    when NEXT_PUBLIC_USE_MOCKS == "false"
 ```
 
-Pages are async server components that fetch through services and pass plain props to client components. Client components are used only for interaction (cart, filters, forms, menu).
+Pages are async server components that fetch through services and pass plain props to client components. Client components are used only for interaction (cart, filters, forms, menu). Admin pages are the exception: they are client components because the admin gate is client-side, so they load data through `adminService` after sign-in. Never fetch from components directly.
 
 ## 3. Technology stack
 
@@ -85,6 +88,7 @@ Do not add dependencies without a clear need. State management libraries, form l
 4. Real implementations will call `apiFetch` from `src/services/http.ts` using `NEXT_PUBLIC_API_BASE_URL`.
 5. Keep DTO ↔ domain mapping inside `src/services/api`. Components only see types from `src/types`.
 6. Authentication/session mechanics are undecided. Do not invent token storage. See `.claude/skills/spring-boot-integration/SKILL.md`.
+7. The admin gate in `src/components/admin/admin-session.tsx` is a frontend-only demo. It keeps the mock admin in memory and is not a security boundary. Every admin endpoint must authorize server-side.
 
 ## 7. Development instructions
 
@@ -96,6 +100,8 @@ npm run typecheck
 npm run lint
 npm run build && npm start
 ```
+
+Admin dashboard: <http://localhost:3000/admin>. With mocks enabled, use `admin@keystore.dev` / `admin1234` (also shown on the login screen).
 
 Checklist for any UI change: types pass, lint passes, build passes, keyboard-navigable, responsive at 375 px, no new raw colors, no direct `@/data` imports.
 

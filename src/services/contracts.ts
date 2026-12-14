@@ -1,6 +1,15 @@
 import type {
+  AdminCustomer,
+  AdminInventoryItem,
+  AdminInventoryUpdate,
+  AdminLoginPayload,
+  AdminOrder,
+  AdminOrderQuery,
+  AdminOverview,
+  AdminSession,
   AuthResult,
   LoginPayload,
+  OrderStatus,
   Product,
   ProductQuery,
   RegisterPayload,
@@ -26,4 +35,19 @@ export interface AuthService {
 
 export interface ContentService {
   getTestimonials(): Promise<Testimonial[]>;
+}
+
+/**
+ * Store administration. Every method is admin-only; the future Spring Boot
+ * implementation must enforce that server-side, not just in the UI.
+ */
+export interface AdminService {
+  signIn(payload: AdminLoginPayload): Promise<AdminSession>;
+  getOverview(): Promise<AdminOverview>;
+  listOrders(query?: AdminOrderQuery): Promise<AdminOrder[]>;
+  getOrder(id: string): Promise<AdminOrder | null>;
+  updateOrderStatus(id: string, status: OrderStatus): Promise<AdminOrder>;
+  listCustomers(): Promise<AdminCustomer[]>;
+  listInventory(): Promise<AdminInventoryItem[]>;
+  updateInventory(update: AdminInventoryUpdate): Promise<AdminInventoryItem>;
 }

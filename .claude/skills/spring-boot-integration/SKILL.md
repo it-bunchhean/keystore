@@ -31,6 +31,13 @@ Before coding, get (or write down with the backend team) for each endpoint: meth
 | `contentService.getTestimonials()` | `GET /testimonials` |
 | `authService.login(payload)` | `POST /auth/login` |
 | `authService.register(payload)` | `POST /auth/register` |
+| `adminService.signIn(payload)` | `POST /admin/auth/login` |
+| `adminService.getOverview()` | `GET /admin/overview` |
+| `adminService.listOrders(query)` | `GET /admin/orders?status=&search=` |
+| `adminService.updateOrderStatus(id, status)` | `PATCH /admin/orders/{id}/status` |
+| `adminService.listCustomers()` | `GET /admin/customers` |
+| `adminService.listInventory()` | `GET /admin/inventory` |
+| `adminService.updateInventory(update)` | `PATCH /admin/inventory/{productId}` |
 
 Cart and checkout are currently client-only (`useCart`, `localStorage`). Cart sync and orders (`/cart`, `/orders`) are future work; add them through the same process.
 
@@ -105,6 +112,7 @@ Do **not** guess. Ask which mechanism the backend uses (HTTP-only cookie session
 - Bearer token: decide storage with the backend team and security requirements; never put secrets in `NEXT_PUBLIC_*` variables.
 - Add route protection (middleware) only after the mechanism is decided.
 - Keep `AuthForm` unchanged: it already calls `authService` and handles errors.
+- The admin gate in `src/components/admin/admin-session.tsx` is demo-only and in-memory. Every admin endpoint must independently authenticate and authorize the caller; never rely on the UI gate.
 
 ## Step 5 — switch over
 
@@ -119,6 +127,7 @@ Do **not** guess. Ask which mechanism the backend uses (HTTP-only cookie session
 - [ ] Errors surface as friendly UI states, not stack traces.
 - [ ] No component imports `@/data/*`.
 - [ ] Mock implementations still compile so the UI can run offline (`NEXT_PUBLIC_USE_MOCKS=true`).
+- [ ] Admin endpoints reject non-admin callers server-side, not only in the UI.
 - [ ] `npm run typecheck && npm run lint && npm run build` pass with mocks **and** with the API enabled.
 
 ## Don'ts

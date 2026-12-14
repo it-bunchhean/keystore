@@ -1,13 +1,20 @@
 import { env } from "@/lib/env";
 import {
+  mockAdminService,
   mockAuthService,
   mockContentService,
   mockProductService,
 } from "@/data/mock-services";
+import { adminApi } from "./api/admin.api";
 import { authApi } from "./api/auth.api";
 import { contentApi } from "./api/content.api";
 import { productsApi } from "./api/products.api";
-import type { AuthService, ContentService, ProductService } from "./contracts";
+import type {
+  AdminService,
+  AuthService,
+  ContentService,
+  ProductService,
+} from "./contracts";
 
 /**
  * Single switch between mock data and the Spring Boot API.
@@ -25,4 +32,13 @@ export const contentService: ContentService = env.useMocks
   ? mockContentService
   : contentApi;
 
-export type { AuthService, ContentService, ProductService } from "./contracts";
+export const adminService: AdminService = env.useMocks
+  ? mockAdminService
+  : adminApi;
+
+export type {
+  AdminService,
+  AuthService,
+  ContentService,
+  ProductService,
+} from "./contracts";

@@ -14,6 +14,7 @@ Any task that creates or edits files under `src/app`, `src/components`, `src/hoo
 | Need | Place |
 | --- | --- |
 | A route | `src/app/<route>/page.tsx` (async server component) |
+| An admin route | `src/app/admin/...` (client component, gated by `AdminShell`) |
 | Page-specific UI | `src/components/<feature>/` |
 | Generic primitive | `src/components/ui/` (shadcn style) |
 | Client state shared across routes | `src/hooks/use-*.tsx` with a provider in `app/layout.tsx` |
@@ -29,6 +30,8 @@ Any task that creates or edits files under `src/app`, `src/components`, `src/hoo
 4. Wrap content in `<div className="container pb-24 pt-12 sm:pt-20">` and use one `<h1>`.
 5. Pass plain serializable props into client components.
 6. For dynamic routes add `generateStaticParams` and call `notFound()` for missing records.
+
+Admin pages are the exception: they are client components because the admin session gate is client-side. Keep the page file thin and load data through `adminService` inside the view after the gate passes. Never fetch from a component directly.
 
 ```tsx
 // src/app/example/page.tsx

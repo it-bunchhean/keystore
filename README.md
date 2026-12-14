@@ -11,6 +11,7 @@ A premium, minimalist mechanical keyboard storefront built with Next.js. Visual 
 - Product details: colorway picker (live preview), quantity, add to cart, highlights, specs, related products, sold-out handling
 - Cart: persisted in `localStorage`, quantity stepper, remove/clear, shipping threshold, order summary
 - Login and Register: client-side validation, accessible errors, show/hide password
+- Admin dashboard at `/admin`: admin-only gate, store overview with KPIs and a revenue chart, order processing, inventory editing, and a customer directory
 - Responsive, keyboard accessible, semantic HTML, reduced-motion friendly
 - AI-agent friendly: `AGENTS.md`, two Claude Code agents, three Claude Code skills
 
@@ -65,18 +66,21 @@ keystore/
 │       └── spring-boot-integration/SKILL.md
 ├── public/
 ├── src/
-│   ├── app/                 Routes: /, /shop, /shop/[slug], /cart, /login, /register
+│   ├── app/                 Routes: /, /shop, /cart, /login, /register, /admin
+│   │   ├── (store)/         Storefront layout (header + footer)
+│   │   └── admin/           Admin layout (sidebar, auth gate, dashboard pages)
 │   ├── components/
-│   │   ├── ui/              Button, Input, Label, Badge
+│   │   ├── ui/              Button, Input, Label, Badge, Select
 │   │   ├── layout/          Header, footer, section heading
 │   │   ├── brand/           Logo
 │   │   ├── keyboard/        SVG keyboard renderer and photo stage
+│   │   ├── admin/           Overview, orders, inventory, customers, shell
 │   │   ├── home/ product/ shop/ cart/ auth/
 │   ├── hooks/               use-cart (context + localStorage)
 │   ├── services/            contracts, API placeholders, mock/real switch
-│   ├── data/                mock products, testimonials, mock services
+│   ├── data/                mock products, testimonials, admin data, mock services
 │   ├── types/               shared domain types
-│   └── lib/                 utils, env, formatting, color, keyboard layouts
+│   └── lib/                 utils, env, formatting, color, keyboard layouts, admin labels
 ├── AGENTS.md
 ├── README.md
 ├── components.json
@@ -86,18 +90,28 @@ keystore/
 
 ## Architecture in one minute
 
-Pages are async server components that fetch through `@/services`. The services module exports implementations of the interfaces in `src/services/contracts.ts`, selected by `NEXT_PUBLIC_USE_MOCKS`. Components never import mock data directly, so replacing mocks with the real API requires no UI changes.
+Pages are async server components that fetch through `@/services`. The admin views are the exception: they are client components behind the in-memory admin gate, and they load data through `adminService` after sign-in. The services module exports implementations of the interfaces in `src/services/contracts.ts`, selected by `NEXT_PUBLIC_USE_MOCKS`. Components never import mock data directly, so replacing mocks with the real API requires no UI changes.
 
 ## Product photography
 
 Each product lists its photography in the `images` array on the `Product` type (`src/data/products.ts`), using paths relative to `/public`. `KeyboardImage` renders the first image as the primary photo and falls back to the SVG illustration in `src/components/keyboard/keyboard-illustration.tsx` when a product has no photos. To add imagery, drop the files into `public/uploads/` and reference them from the product; keep the gray `bg-stage` frame and aspect ratios so cards stay aligned.
 
+## Admin dashboard
+
+The store administration area lives at <http://localhost:3000/admin>.
+
+- Sign in with the demo administrator shown on the login screen: `admin@keystore.dev` / `admin1234` while mocks are enabled.
+- Modules: **Overview** (KPIs, revenue chart, low-stock alerts, recent orders, top products), **Orders** (search, status filters, fulfilment and refund actions, order detail), **Products** (stock editing, catalog status), and **Customers** (search, VIP/blocked status).
+- Admin data comes from `adminService` in `src/services/contracts.ts`, backed by `src/data/admin.ts` while `NEXT_PUBLIC_USE_MOCKS=true`. Order and inventory changes live in memory for the session and reset on reload.
+- The sign-in gate is **frontend-only and not a security boundary**. It holds the demo admin user in memory — no tokens, cookies, or session storage are invented. The Spring Boot API must authenticate and authorize every admin endpoint before this ships.
+- `/admin` is excluded from indexing through `robots.txt` and admin page metadata.
+
 ## Connecting the Spring Boot backend
 
 1. Agree on the API contract with the backend team (suggested endpoints are listed in `.claude/skills/spring-boot-integration/SKILL.md`).
 2. Implement `apiFetch` in `src/services/http.ts`.
-3. Implement the methods in `src/services/api/products.api.ts`, `content.api.ts`, and `auth.api.ts` (each currently throws `NotImplementedError` with a `TODO(spring-boot)` note). Map backend DTOs to the types in `src/types` inside these files.
-4. Decide the authentication mechanism with the backend team before adding any session or token handling.
+3. Implement the methods in `src/services/api/products.api.ts`, `content.api.ts`, `auth.api.ts`, and `admin.api.ts` (each currently throws `NotImplementedError` with a `TODO(spring-boot)` note). Map backend DTOs to the types in `src/types` inside these files.
+4. Decide the authentication mechanism with the backend team before adding any session or token handling. Admin endpoints must reject non-admin users server-side.
 5. Set in `.env.local`:
    ```bash
    NEXT_PUBLIC_API_BASE_URL=http://localhost:8080/api
@@ -106,7 +120,7 @@ Each product lists its photography in the `images` array on the `Product` type (
 6. Make sure the backend is reachable during `next build` (the product pages are statically generated), or remove `generateStaticParams` from `src/app/shop/[slug]/page.tsx`.
 7. Configure CORS on the backend if the browser will call it directly.
 
-Not implemented on purpose: checkout/orders, cart sync, authentication sessions. The checkout button is disabled until the backend exists.
+Not implemented on purpose: checkout/orders, cart sync, authentication sessions, and persistent admin data. The checkout button and admin API services are disabled until the backend exists.
 
 ## Working with AI agents
 

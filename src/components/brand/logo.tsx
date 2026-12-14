@@ -21,13 +21,19 @@ export function LogoMark({ className }: { className?: string }) {
 interface LogoProps {
   className?: string;
   size?: "sm" | "lg";
+  /** Defaults to the storefront home. Admin uses `/admin`. */
+  href?: string;
 }
 
-export function Logo({ className, size = "sm" }: LogoProps) {
+export function Logo({ className, size = "sm", href = "/" }: LogoProps) {
   return (
     <Link
-      href="/"
-      aria-label={`${siteConfig.name} home`}
+      href={href}
+      aria-label={
+        href === "/admin"
+          ? `${siteConfig.name} admin home`
+          : `${siteConfig.name} home`
+      }
       className={cn(
         "inline-flex items-center gap-2 font-semibold uppercase tracking-[0.12em]",
         size === "sm" ? "text-[13px]" : "text-2xl",
