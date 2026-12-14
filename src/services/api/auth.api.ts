@@ -1,24 +1,43 @@
+import "dotenv/config";
 import type { AuthService } from "../contracts";
 import { NotImplementedError } from "../http";
 
-/**
- * Spring Boot integration placeholder.
- *
- * Expected endpoints (adjust to the backend contract):
- *   POST /auth/login     { email, password }
- *   POST /auth/register  { name, email, password }
- *
- * Session/token handling is intentionally NOT implemented here.
- * Agree on the mechanism with the backend team first.
- */
+const API_BASE_URL = process.env.next_public_api_base_url ?? "http://localhost:8080";
+
 export const authApi: AuthService = {
-  async login() {
-    // TODO(spring-boot): return apiFetch<AuthResult>("/auth/login", { method: "POST", body: ... });
-    throw new NotImplementedError("authApi.login");
+  async login(payload: LoginPayload) {
+    const response = await fetch(`${API_BASE_URL}/api/v1/auth/login`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({email, password}),
+    });
+
+    if (!response.ok) {
+        const error = await response.text();
+        throw new Error(error || `Request failed with status ${response.status}`);
+    }
+
+    return response.json();
+
   },
 
-  async register() {
-    // TODO(spring-boot): return apiFetch<AuthResult>("/auth/register", { method: "POST", body: ... });
-    throw new NotImplementedError("authApi.register");
+  async register(payload: RegisterPayload) {
+    const response = await fetch(`${API_BASE_URL}/api/v1/auth/regsiter`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+    });
+
+    const data = await response.json().catch(() => null) ;
+
+    if (!response.ok) {
+        throw new Error(error || `Registration failed (${response.status})`);
+    }
+
+    return data;
   },
 };
