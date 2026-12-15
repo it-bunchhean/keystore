@@ -1,4 +1,3 @@
-import "dotenv/config";
 import type { AuthService } from "../contracts";
 import { NotImplementedError } from "../http";
 
