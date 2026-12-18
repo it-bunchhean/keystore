@@ -1,7 +1,6 @@
 import { env } from "@/lib/env";
 import {
   mockAdminService,
-  mockAuthService,
   mockContentService,
   mockProductService,
 } from "@/data/mock-services";
@@ -24,9 +23,8 @@ export const productService: ProductService = env.useMocks
   ? mockProductService
   : productsApi;
 
-export const authService: AuthService = env.useMocks
-  ? mockAuthService
-  : authApi;
+/** Customer auth always calls the Spring Boot API, regardless of the mock flag. */
+export const authService: AuthService = authApi;
 
 export const contentService: ContentService = env.useMocks
   ? mockContentService

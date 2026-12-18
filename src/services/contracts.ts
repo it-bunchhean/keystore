@@ -8,6 +8,7 @@ import type {
   AdminOverview,
   AdminSession,
   AuthResult,
+  AuthUser,
   LoginPayload,
   OrderStatus,
   Product,
@@ -30,7 +31,7 @@ export interface ProductService {
 
 export interface AuthService {
   login(payload: LoginPayload): Promise<AuthResult>;
-  register(payload: RegisterPayload): Promise<AuthResult>;
+  register(payload: RegisterPayload): Promise<AuthUser>;
 }
 
 export interface ContentService {

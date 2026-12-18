@@ -9,18 +9,81 @@ export class NotImplementedError extends Error {
   }
 }
 
+export class ApiError extends Error {
+  constructor(
+    public readonly status: number,
+    message: string,
+    public readonly details?: unknown,
+  ) {
+    super(message);
+    this.name = "ApiError";
+  }
+}
+
+function extractErrorMessage(body: unknown, status: number): string {
+  if (typeof body === "object" && body !== null) {
+    const record = body as Record<string, unknown>;
+    if (typeof record.message === "string" && record.message.trim()) {
+      return record.message;
+    }
+    if (typeof record.error === "string" && record.error.trim()) {
+      return record.error;
+    }
+  }
+  return `Request failed (${status})`;
+}
+
 /**
- * Placeholder HTTP client for the future Spring Boot backend.
+ * Thin fetch wrapper for the Spring Boot API.
  *
- * TODO(spring-boot): replace the body with a real `fetch` call:
- *   - prefix `path` with `env.apiBaseUrl`
- *   - send/receive JSON
- *   - map non-2xx responses to a typed ApiError
- *   - add auth handling once the backend defines it
+ * Sends cookies for the HTTP-only refresh-token flow and converts backend
+ * `ErrorResponse` payloads into a typed `ApiError`.
  */
 export async function apiFetch<T>(
   path: string,
-  _init?: RequestInit,
+  init: RequestInit = {},
 ): Promise<T> {
-  throw new NotImplementedError(`apiFetch(${env.apiBaseUrl}${path})`);
+  const headers = new Headers(init.headers);
+  if (!headers.has("Accept")) headers.set("Accept", "application/json");
+  if (init.body !== undefined && !headers.has("Content-Type")) {
+    headers.set("Content-Type", "application/json");
+  }
+
+  let response: Response;
+  try {
+    response = await fetch(`${env.apiBaseUrl}${path}`, {
+      ...init,
+      credentials: "include",
+      headers,
+    });
+  } catch {
+    throw new ApiError(
+      0,
+      "Could not connect to the server. Make sure the KeyStore API is running and try again.",
+    );
+  }
+
+  if (response.status === 204) {
+    return undefined as T;
+  }
+
+  const text = await response.text();
+  let body: unknown = null;
+  if (text) {
+    try {
+      body = JSON.parse(text) as unknown;
+    } catch {
+      body = null;
+    }
+  }
+
+  if (!response.ok) {
+    throw new ApiError(
+      response.status,
+      extractErrorMessage(body, response.status),
+      body,
+    );
+  }
+
+  return body as T;
 }
