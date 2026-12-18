@@ -47,8 +47,8 @@ Copy `.env.example` to `.env.local`.
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `NEXT_PUBLIC_USE_MOCKS` | `true` | `true` uses `src/data` mocks; `false` uses the Spring Boot API placeholders |
-| `NEXT_PUBLIC_API_BASE_URL` | `http://localhost:8080/api` | Base URL of the Spring Boot backend |
+| `NEXT_PUBLIC_USE_MOCKS` | `true` | `true` uses `src/data` mocks for products, content, and admin; customer auth always calls the Spring Boot API |
+| `NEXT_PUBLIC_API_BASE_URL` | `http://localhost:8080/api/v1` | Base URL of the Spring Boot backend, including its `/api/v1` context path |
 
 Never commit `.env*` files with secrets (they are git-ignored).
 
@@ -109,12 +109,12 @@ The store administration area lives at <http://localhost:3000/admin>.
 ## Connecting the Spring Boot backend
 
 1. Agree on the API contract with the backend team (suggested endpoints are listed in `.claude/skills/spring-boot-integration/SKILL.md`).
-2. Implement `apiFetch` in `src/services/http.ts`.
-3. Implement the methods in `src/services/api/products.api.ts`, `content.api.ts`, `auth.api.ts`, and `admin.api.ts` (each currently throws `NotImplementedError` with a `TODO(spring-boot)` note). Map backend DTOs to the types in `src/types` inside these files.
-4. Decide the authentication mechanism with the backend team before adding any session or token handling. Admin endpoints must reject non-admin users server-side.
+2. `apiFetch` in `src/services/http.ts` is implemented (JSON, cookies, and backend error mapping).
+3. Customer auth is wired to `POST /auth/login` and `POST /auth/register` with the login/register response mapping. Implement the remaining methods in `src/services/api/products.api.ts`, `content.api.ts`, and `admin.api.ts` (each currently throws `NotImplementedError` with a `TODO(spring-boot)` note). Map backend DTOs to the types in `src/types` inside these files.
+4. Decide how the access token is stored with the backend team before adding session persistence or protected routes. The refresh token is already delivered through the backend's HTTP-only cookie. Admin endpoints must reject non-admin users server-side.
 5. Set in `.env.local`:
    ```bash
-   NEXT_PUBLIC_API_BASE_URL=http://localhost:8080/api
+   NEXT_PUBLIC_API_BASE_URL=http://localhost:8080/api/v1
    NEXT_PUBLIC_USE_MOCKS=false
    ```
 6. Make sure the backend is reachable during `next build` (the product pages are statically generated), or remove `generateStaticParams` from `src/app/shop/[slug]/page.tsx`.

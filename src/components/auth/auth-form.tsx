@@ -11,10 +11,25 @@ import { authService } from "@/services";
 
 export type AuthMode = "login" | "register";
 
-type FieldKey = "name" | "email" | "password" | "confirm";
+type FieldKey =
+  | "username"
+  | "email"
+  | "firstName"
+  | "lastName"
+  | "phoneNumber"
+  | "password"
+  | "confirm";
 type FieldErrors = Partial<Record<FieldKey, string>>;
 
-const FIELD_ORDER: FieldKey[] = ["name", "email", "password", "confirm"];
+const FIELD_ORDER: FieldKey[] = [
+  "username",
+  "email",
+  "firstName",
+  "lastName",
+  "phoneNumber",
+  "password",
+  "confirm",
+];
 
 const copy = {
   login: {
@@ -34,15 +49,38 @@ const copy = {
 } as const;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const USERNAME_PATTERN = /^[a-zA-Z0-9_.-]+$/;
+const PHONE_PATTERN = /^\+[1-9]\d{7,14}$/;
 const MIN_PASSWORD_LENGTH = 8;
+const MAX_PASSWORD_LENGTH = 72;
 
 type Values = Record<FieldKey, string>;
 
 function validate(mode: AuthMode, values: Values): FieldErrors {
   const errors: FieldErrors = {};
 
-  if (mode === "register" && values.name.trim().length < 2) {
-    errors.name = "Enter your full name.";
+  if (mode === "register") {
+    const username = values.username.trim();
+    if (!username) {
+      errors.username = "Enter a username.";
+    } else if (username.length < 3 || username.length > 30) {
+      errors.username = "Use 3–30 characters.";
+    } else if (!USERNAME_PATTERN.test(username)) {
+      errors.username = "Use only letters, numbers, dots, dashes, and underscores.";
+    }
+
+    if (!values.firstName.trim()) {
+      errors.firstName = "Enter your first name.";
+    }
+
+    if (!values.lastName.trim()) {
+      errors.lastName = "Enter your last name.";
+    }
+
+    const phoneNumber = values.phoneNumber.trim();
+    if (phoneNumber && !PHONE_PATTERN.test(phoneNumber)) {
+      errors.phoneNumber = "Use international format, like +85512345678.";
+    }
   }
 
   if (!values.email.trim()) {
@@ -56,6 +94,8 @@ function validate(mode: AuthMode, values: Values): FieldErrors {
   } else if (mode === "register" && values.password.length < MIN_PASSWORD_LENGTH) {
     // Only enforce length on sign-up so existing users with older passwords can still sign in.
     errors.password = `Use at least ${MIN_PASSWORD_LENGTH} characters.`;
+  } else if (mode === "register" && values.password.length > MAX_PASSWORD_LENGTH) {
+    errors.password = `Use at most ${MAX_PASSWORD_LENGTH} characters.`;
   }
 
   if (mode === "register" && values.confirm !== values.password) {
@@ -112,8 +152,11 @@ export function AuthForm({
   const router = useRouter();
   const baseId = useId();
   const [values, setValues] = useState<Values>({
-    name: "",
+    username: "",
     email: "",
+    firstName: "",
+    lastName: "",
+    phoneNumber: "",
     password: "",
     confirm: "",
   });
@@ -167,9 +210,12 @@ export function AuthForm({
         await authService.login({ email, password: values.password });
       } else {
         await authService.register({
-          name: values.name.trim(),
           email,
+          username: values.username.trim(),
           password: values.password,
+          firstName: values.firstName.trim(),
+          lastName: values.lastName.trim(),
+          phoneNumber: values.phoneNumber.trim() || undefined,
         });
       }
       if (onSuccess) onSuccess();
@@ -204,18 +250,24 @@ export function AuthForm({
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-5" aria-busy={submitting}>
       {mode === "register" && (
-        <Field id={id("name")} label="Full name" error={errors.name}>
+        <Field
+          id={id("username")}
+          label="Username"
+          error={errors.username}
+          hint="3–30 characters. Letters, numbers, dots, dashes, and underscores."
+        >
           <Input
-            id={id("name")}
-            name="name"
+            id={id("username")}
+            name="username"
             className="rounded-none"
-            autoComplete="name"
-            autoCapitalize="words"
+            autoComplete="username"
+            autoCapitalize="none"
+            spellCheck={false}
             required
             disabled={submitting}
-            value={values.name}
-            onChange={update("name")}
-            {...fieldProps("name")}
+            value={values.username}
+            onChange={update("username")}
+            {...fieldProps("username", true)}
           />
         </Field>
       )}
@@ -239,13 +291,77 @@ export function AuthForm({
         />
       </Field>
 
+      {mode === "register" && (
+        <>
+          <div className="grid gap-5 sm:grid-cols-2">
+            <Field
+              id={id("firstName")}
+              label="First name"
+              error={errors.firstName}
+            >
+              <Input
+                id={id("firstName")}
+                name="firstName"
+                className="rounded-none"
+                autoComplete="given-name"
+                autoCapitalize="words"
+                required
+                disabled={submitting}
+                value={values.firstName}
+                onChange={update("firstName")}
+                {...fieldProps("firstName")}
+              />
+            </Field>
+            <Field
+              id={id("lastName")}
+              label="Last name"
+              error={errors.lastName}
+            >
+              <Input
+                id={id("lastName")}
+                name="lastName"
+                className="rounded-none"
+                autoComplete="family-name"
+                autoCapitalize="words"
+                required
+                disabled={submitting}
+                value={values.lastName}
+                onChange={update("lastName")}
+                {...fieldProps("lastName")}
+              />
+            </Field>
+          </div>
+
+          <Field
+            id={id("phoneNumber")}
+            label="Phone number (optional)"
+            error={errors.phoneNumber}
+            hint="International format, e.g. +85512345678."
+          >
+            <Input
+              id={id("phoneNumber")}
+              name="phoneNumber"
+              type="tel"
+              inputMode="tel"
+              className="rounded-none"
+              autoComplete="tel"
+              disabled={submitting}
+              placeholder="+85512345678"
+              value={values.phoneNumber}
+              onChange={update("phoneNumber")}
+              {...fieldProps("phoneNumber", true)}
+            />
+          </Field>
+        </>
+      )}
+
       <Field
         id={id("password")}
         label="Password"
         error={errors.password}
         hint={
           mode === "register"
-            ? `Use at least ${MIN_PASSWORD_LENGTH} characters.`
+            ? `Use ${MIN_PASSWORD_LENGTH}–${MAX_PASSWORD_LENGTH} characters.`
             : undefined
         }
         action={
@@ -267,6 +383,7 @@ export function AuthForm({
             autoComplete={mode === "login" ? "current-password" : "new-password"}
             required
             disabled={submitting}
+            maxLength={mode === "register" ? MAX_PASSWORD_LENGTH : undefined}
             className="pr-11 rounded-none"
             value={values.password}
             onChange={update("password")}

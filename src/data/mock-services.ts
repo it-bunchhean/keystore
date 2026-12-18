@@ -1,6 +1,5 @@
 import type {
   AdminService,
-  AuthService,
   ContentService,
   ProductService,
 } from "@/services/contracts";
@@ -67,20 +66,6 @@ export const mockContentService: ContentService = {
   async getTestimonials() {
     await delay();
     return testimonials;
-  },
-};
-
-export const mockAuthService: AuthService = {
-  async login({ email }) {
-    await delay(500);
-    return {
-      user: { id: "mock-user-1", name: email.split("@")[0] ?? "Guest", email },
-    };
-  },
-
-  async register({ name, email }) {
-    await delay(500);
-    return { user: { id: "mock-user-2", name, email } };
   },
 };
 
