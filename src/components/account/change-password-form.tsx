@@ -132,7 +132,7 @@ export function ChangePasswordForm() {
         variant="solid"
         size="lg"
         disabled={isSubmitting}
-        className="mt-2 h-11 w-full rounded-md bg-primary text-primary-foreground hover:bg-primary/90 hover:no-underline active:scale-[0.99]"
+        className="mt-2 h-11 w-full rounded-none bg-primary text-primary-foreground hover:bg-primary/90 hover:no-underline active:scale-[0.99]"
       >
         {isSubmitting && <Loader2 className="animate-spin" aria-hidden="true" />}
         {isSubmitting ? "Saving…" : "Save"}

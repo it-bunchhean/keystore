@@ -23,7 +23,7 @@ const itemClass =
   "cursor-pointer gap-2.5 rounded-md px-2.5 py-2 text-sm font-normal text-muted-foreground transition-colors focus:bg-muted focus:text-foreground [&_svg]:size-4";
 
 const sectionLabelClass =
-  "px-2.5 pb-1 pt-0.5 text-[13px] font-semibold tracking-tight text-foreground";
+  "px-2.5 pb-1 pt-0.5 text-sm font-meduim tracking-tight text-foreground";
 
 export function UserMenu({ user }: UserMenuProps) {
   const { logout, pending } = useLogout();
@@ -47,11 +47,11 @@ export function UserMenu({ user }: UserMenuProps) {
         align="end"
         sideOffset={10}
         collisionPadding={12}
-        className="w-[260px] rounded-lg border-border bg-popover p-2 text-foreground shadow-lift"
+        className="w-[260px] rounded-none border-border bg-popover p-2 text-foreground shadow-lift"
       >
-        <div className="px-2.5 py-1.5">
+        <div className="px-2.5 py-2">
           <p className="truncate text-sm font-bold text-foreground">{fullName}</p>
-          <p className="mt-0.5 truncate text-xs text-muted-foreground">
+          <p className="mt-2 truncate text-xs text-muted-foreground">
             {user.phone || user.email}
           </p>
         </div>

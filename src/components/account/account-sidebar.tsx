@@ -61,7 +61,7 @@ export function AccountSidebar({ user }: AccountSidebarProps) {
 
   return (
     <aside className="w-full shrink-0 lg:w-[320px]" aria-label="Account navigation">
-      <div className="rounded-xl border border-border bg-background p-4 shadow-soft">
+      <div className="rounded-none border border-border bg-background p-4 shadow-soft">
         <div className="px-1 pt-1">
           <p className="truncate text-base font-bold text-foreground">{fullName}</p>
           <p className="mt-0.5 truncate text-sm text-muted-foreground">
@@ -110,7 +110,7 @@ export function AccountSidebar({ user }: AccountSidebarProps) {
           onClick={() => {
             void logout();
           }}
-          className="mt-6 h-10 w-full rounded-md bg-primary px-5 text-primary-foreground hover:bg-primary/90 hover:no-underline active:scale-[0.99]"
+          className="mt-6 h-10 w-full rounded-none bg-primary px-5 text-primary-foreground hover:bg-primary/90 hover:no-underline active:scale-[0.99]"
         >
           {pending ? "Logging out…" : "Logout"}
         </Button>
