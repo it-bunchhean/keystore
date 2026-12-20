@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Menu, Search, ShoppingBag, X } from "lucide-react";
+import { Menu, Search, ShoppingBag, X, User } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { AuthDialog } from "@/components/auth/auth-dialog";
 import { type AuthMode } from "@/components/auth/auth-form";
@@ -129,9 +129,9 @@ export function SiteHeader() {
               )}
             </Link>
           </Button>
-          <div className="hidden text-normal items-center gap-3 sm:flex">
+          <div className="hidden text-normal items-center gap-2 sm:flex">
             <Button type="button" variant="default" onClick={() => setAuthMode("register")}>
-              Register
+                <User className="size-5"/>
             </Button>
           </div>
         </div>
