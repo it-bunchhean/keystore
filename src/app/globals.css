@@ -17,6 +17,10 @@
     --muted-foreground: 0 0% 42%;
     --accent: 40 8% 93%;
     --accent-foreground: 0 0% 9%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 6%;
     --border: 40 5% 88%;
     --input: 0 0% 88%;
     --ring: 0 0% 6%;

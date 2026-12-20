@@ -1,69 +1,87 @@
-import type { AuthResult, AuthUser } from "@/types";
+import type { AccountProfile, AuthResult, AuthUser } from "@/types";
 import type { AuthService } from "../contracts";
-import { apiFetch } from "../http";
+import { ApiRequestError } from "@/lib/api/errors";
 
-interface LoginResponseDto {
-  accessToken: string;
-  refreshToken: string;
-  tokenType: string;
-  accessTokenExpiresIn: number;
-  refreshTokenExpiresAt: string;
+interface ErrorBody {
+  message?: unknown;
 }
 
-interface UserResponseDto {
-  id: number;
-  username: string;
-  email: string;
-  firstName: string | null;
-  lastName: string | null;
-  phoneNumber: string | null;
-  status: string;
-  roles: string[];
-  createdAt: string;
+async function bffFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
+  let response: Response;
+  try {
+    response = await fetch(path, {
+      ...init,
+      credentials: "same-origin",
+      cache: "no-store",
+      headers: {
+        Accept: "application/json",
+        ...(init.body !== undefined ? { "Content-Type": "application/json" } : {}),
+        ...init.headers,
+      },
+    });
+  } catch {
+    throw new ApiRequestError(
+      0,
+      "Could not connect to the server. Make sure the KeyStore API is running and try again.",
+    );
+  }
+
+  const text = await response.text();
+  let body: unknown = null;
+  if (text) {
+    try {
+      body = JSON.parse(text) as unknown;
+    } catch {
+      body = null;
+    }
+  }
+
+  if (!response.ok) {
+    const record =
+      typeof body === "object" && body !== null ? (body as ErrorBody) : null;
+    const message =
+      record && typeof record.message === "string" && record.message.trim()
+        ? record.message
+        : `Request failed (${response.status})`;
+    throw new ApiRequestError(response.status, message);
+  }
+
+  return body as T;
 }
 
-function mapUser(dto: UserResponseDto): AuthUser {
-  const fullName = [dto.firstName, dto.lastName].filter(Boolean).join(" ");
+function mapProfileToAuthUser(profile: AccountProfile): AuthUser {
+  const fullName = [profile.firstName, profile.lastName].filter(Boolean).join(" ");
   return {
-    id: String(dto.id),
-    username: dto.username,
-    name: fullName || dto.username,
-    email: dto.email,
-    firstName: dto.firstName,
-    lastName: dto.lastName,
-    phoneNumber: dto.phoneNumber,
-    roles: dto.roles,
+    id: profile.id,
+    username: profile.email.split("@")[0] ?? profile.email,
+    name: fullName || profile.email,
+    email: profile.email,
+    firstName: profile.firstName || null,
+    lastName: profile.lastName || null,
+    phoneNumber: profile.phone || null,
+    roles: [],
   };
 }
 
 /**
- * Auth endpoints on the Spring Boot backend (`/api/v1` context path).
- * The login response sets an HTTP-only refresh-token cookie; the access token
- * is returned without being persisted by this service.
+ * Customer auth goes through the Next.js BFF Route Handlers
+ * (`/api/auth/login`, `/api/auth/register`), which forward to Spring Boot and
+ * keep the JWT in an httpOnly cookie. The browser never sees the token.
  */
 export const authApi: AuthService = {
   async login(payload) {
-    const dto = await apiFetch<LoginResponseDto>("/auth/login", {
+    await bffFetch<{ authenticated: true }>("/api/auth/login", {
       method: "POST",
       body: JSON.stringify(payload),
-      cache: "no-store",
     });
-
-    const result: AuthResult = {
-      accessToken: dto.accessToken,
-      tokenType: dto.tokenType,
-      accessTokenExpiresIn: dto.accessTokenExpiresIn,
-      refreshTokenExpiresAt: dto.refreshTokenExpiresAt,
-    };
-    return result;
+    return { authenticated: true };
   },
 
   async register(payload) {
-    const dto = await apiFetch<UserResponseDto>("/auth/register", {
+    const profile = await bffFetch<AccountProfile>("/api/auth/register", {
       method: "POST",
       body: JSON.stringify(payload),
-      cache: "no-store",
     });
-    return mapUser(dto);
+    return mapProfileToAuthUser(profile);
   },
 };

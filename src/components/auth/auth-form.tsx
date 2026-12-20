@@ -218,6 +218,7 @@ export function AuthForm({
           phoneNumber: values.phoneNumber.trim() || undefined,
         });
       }
+      router.refresh();
       if (onSuccess) onSuccess();
       else router.push("/");
     } catch (error) {

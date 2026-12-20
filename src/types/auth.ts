@@ -24,12 +24,9 @@ export interface RegisterPayload {
 }
 
 /**
- * Login result returned by the Spring Boot API. The refresh token is set as an
- * HTTP-only cookie by the backend, so it is intentionally not exposed here.
+ * Result returned by the Next.js auth BFF after login. Tokens are stored in an
+ * httpOnly cookie by the Route Handler and are never exposed to browser JS.
  */
 export interface AuthResult {
-  accessToken: string;
-  tokenType: string;
-  accessTokenExpiresIn: number;
-  refreshTokenExpiresAt: string;
+  authenticated: true;
 }

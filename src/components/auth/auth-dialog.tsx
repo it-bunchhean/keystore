@@ -20,9 +20,15 @@ interface AuthDialogProps {
   mode: AuthMode;
   onModeChange: (mode: AuthMode) => void;
   onClose: () => void;
+  onSuccess?: () => void;
 }
 
-export function AuthDialog({ mode, onModeChange, onClose }: AuthDialogProps) {
+export function AuthDialog({
+  mode,
+  onModeChange,
+  onClose,
+  onSuccess,
+}: AuthDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const { title, description } = content[mode];
 
@@ -49,7 +55,11 @@ export function AuthDialog({ mode, onModeChange, onClose }: AuthDialogProps) {
         <X aria-hidden="true" className="size-4" />
       </button>
       <AuthPanel title={title} description={description} titleId="auth-modal-title">
-        <AuthForm mode={mode} onModeChange={onModeChange} onSuccess={onClose} />
+        <AuthForm
+          mode={mode}
+          onModeChange={onModeChange}
+          onSuccess={onSuccess ?? onClose}
+        />
       </AuthPanel>
     </dialog>
   );

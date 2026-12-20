@@ -2,26 +2,56 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Menu, Search, ShoppingBag, X, User } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
+import { UserMenu } from "@/components/account/user-menu";
 import { AuthDialog } from "@/components/auth/auth-dialog";
 import { type AuthMode } from "@/components/auth/auth-form";
 import { Button } from "@/components/ui/button";
 import { navLinks } from "@/data/site-content";
 import { useCart } from "@/hooks/use-cart";
+import type { AccountProfile } from "@/types";
 
-export function SiteHeader() {
+interface SiteHeaderProps {
+  user: AccountProfile | null;
+}
+
+export function SiteHeader({ user }: SiteHeaderProps) {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [scrolled, setScrolled] = useState(false);
   const [authMode, setAuthMode] = useState<AuthMode | null>(null);
+  const [postAuthRedirect, setPostAuthRedirect] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
   const searchRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const { itemCount, hydrated } = useCart();
+
+  // Open the existing auth dialog when middleware/layout redirects here with
+  // `?auth=login&next=/account/...`, then clean the query string.
+  useEffect(() => {
+    const auth = searchParams.get("auth");
+    const next = searchParams.get("next");
+    if (next && next.startsWith("/") && !next.startsWith("//")) {
+      setPostAuthRedirect(next);
+    }
+    if (auth === "login" || auth === "register") {
+      setAuthMode(auth);
+      const params = new URLSearchParams(searchParams.toString());
+      params.delete("auth");
+      params.delete("next");
+      const queryString = params.toString();
+      window.history.replaceState(
+        null,
+        "",
+        `${window.location.pathname}${queryString ? `?${queryString}` : ""}${window.location.hash}`,
+      );
+    }
+  }, [searchParams]);
 
   useEffect(() => {
     if (!open && !searchOpen) return;
@@ -130,9 +160,20 @@ export function SiteHeader() {
             </Link>
           </Button>
           <div className="hidden text-normal items-center gap-2 sm:flex">
-            <Button type="button" variant="default" onClick={() => setAuthMode("register")}>
-                <User className="size-5"/>
-            </Button>
+            {user ? (
+              <UserMenu user={user} />
+            ) : (
+              <Button
+                type="button"
+                variant="default"
+                size="icon"
+                aria-label="Account"
+                className="hidden sm:inline-flex"
+                onClick={() => setAuthMode("register")}
+              >
+                <User className="size-5" />
+              </Button>
+            )}
           </div>
         </div>
       </div>
@@ -220,6 +261,13 @@ export function SiteHeader() {
           mode={authMode}
           onModeChange={setAuthMode}
           onClose={() => setAuthMode(null)}
+          onSuccess={() => {
+            setAuthMode(null);
+            const destination = postAuthRedirect;
+            setPostAuthRedirect(null);
+            if (destination) router.push(destination);
+            router.refresh();
+          }}
         />
       )}
     </header>
