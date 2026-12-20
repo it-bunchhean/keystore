@@ -80,7 +80,11 @@ export function SiteHeader({ user }: SiteHeaderProps) {
     if (!panel) return;
     if (searchOpen) {
       panel.removeAttribute("inert");
-      searchInputRef.current?.focus();
+      // CHANGED: focus on next frame without scrolling, so it doesn't jump mid-animation
+      const id = requestAnimationFrame(() =>
+        searchInputRef.current?.focus({ preventScroll: true }),
+      );
+      return () => cancelAnimationFrame(id);
     } else {
       panel.setAttribute("inert", "");
     }
@@ -113,7 +117,7 @@ export function SiteHeader({ user }: SiteHeaderProps) {
 
   return (
     <header
-      className={`sticky top-0 z-40 border-b bg-background transition-colors duration-200 ${scrolled ? "border-border" : "border-transparent"}`}
+      className={`sticky top-0 z-40 border-b bg-background transition-colors duration-300 ${scrolled ? "border-border" : "border-transparent"}`}
     >
       <div className="container grid h-16 grid-cols-[1fr_auto_1fr] items-center">
         <div className="flex items-center">
@@ -125,7 +129,15 @@ export function SiteHeader({ user }: SiteHeaderProps) {
             aria-controls="site-menu"
             onClick={toggleMenu}
           >
-            {open ? <X /> : <Menu />}
+            {/* CHANGED: both icons stacked, crossfade + rotate instead of instant swap */}
+            <span className="relative block size-5" aria-hidden="true">
+              <Menu
+                className={`absolute inset-0 size-5 transition-all duration-300 ease-out motion-reduce:transition-none ${open ? "-rotate-90 scale-75 opacity-0" : "rotate-0 scale-100 opacity-100"}`}
+              />
+              <X
+                className={`absolute inset-0 size-5 transition-all duration-300 ease-out motion-reduce:transition-none ${open ? "rotate-0 scale-100 opacity-100" : "rotate-90 scale-75 opacity-0"}`}
+              />
+            </span>
           </Button>
         </div>
 
@@ -141,7 +153,15 @@ export function SiteHeader({ user }: SiteHeaderProps) {
             aria-controls="site-search"
             onClick={toggleSearch}
           >
-            {searchOpen ? <X className="size-5" /> : <Search className="size-5" />}
+            {/* CHANGED: same crossfade for search/close */}
+            <span className="relative block size-5" aria-hidden="true">
+              <Search
+                className={`absolute inset-0 size-5 transition-all duration-300 ease-out motion-reduce:transition-none ${searchOpen ? "-rotate-90 scale-75 opacity-0" : "rotate-0 scale-100 opacity-100"}`}
+              />
+              <X
+                className={`absolute inset-0 size-5 transition-all duration-300 ease-out motion-reduce:transition-none ${searchOpen ? "rotate-0 scale-100 opacity-100" : "rotate-90 scale-75 opacity-0"}`}
+              />
+            </span>
           </Button>
 
           <Button asChild variant="default" size="icon" className="relative">
@@ -179,81 +199,89 @@ export function SiteHeader({ user }: SiteHeaderProps) {
       </div>
 
       <div
-        className={`grid transition-[grid-template-rows] duration-300 ease-out ${searchOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+        className={`grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none ${searchOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
       >
+        {/* CHANGED: border moved to inner wrapper so it's clipped when closed (no 1px gap / color flash) */}
         <div
           id="site-search"
           ref={searchRef}
           aria-hidden={!searchOpen}
-          className={`min-h-0 overflow-hidden border-t bg-background ${searchOpen ? "border-border" : "border-transparent"}`}
+          className="min-h-0 overflow-hidden bg-background"
         >
-          <form
-            role="search"
-            onSubmit={submitSearch}
-            className="container flex items-center gap-3 py-3"
-          >
-            <Search className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
-            <input
-              ref={searchInputRef}
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search keyboards, switches, keycaps…"
-              aria-label="Search products"
-              className="h-10 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
-            />
-            <Button type="submit" disabled={!query.trim()}>
-              Search
-            </Button>
-          </form>
+          <div className="border-t border-border">
+            <form
+              role="search"
+              onSubmit={submitSearch}
+              className={`container flex items-center gap-3 py-3 transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${searchOpen ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"}`}
+            >
+              <Search className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+              <input
+                ref={searchInputRef}
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Search keyboards, switches, keycaps…"
+                aria-label="Search products"
+                className="h-10 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+              />
+              <Button type="submit" disabled={!query.trim()}>
+                Search
+              </Button>
+            </form>
+          </div>
         </div>
       </div>
 
       <div
-        className={`grid transition-[grid-template-rows] duration-300 ease-out ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+        className={`grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
       >
+        {/* CHANGED: same border + fade treatment as search panel */}
         <nav
           id="site-menu"
           ref={navRef}
           aria-label="Primary"
           aria-hidden={!open}
-          className={`min-h-0 overflow-hidden border-t-[1px] bg-background duration-300 ${open ? "border-border" : "border-transparent"}`}
+          className="min-h-0 overflow-hidden bg-background"
         >
-          <ul className="container flex flex-col py-1 sm:flex-row sm:gap-8">
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="block py-2 text-sm text-muted-foreground hover:underline underline-offset-4 transition-colors hover:text-foreground"
+          <div className="border-t border-border">
+            <ul
+              className={`container flex flex-col py-1 transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none sm:flex-row sm:gap-8 ${open ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"}`}
+            >
+              {navLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                    className="block py-2 text-sm text-muted-foreground hover:underline underline-offset-4 transition-colors hover:text-foreground"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+              <li className="flex gap-5 py-2 sm:hidden">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpen(false);
+                    setAuthMode("login");
+                  }}
+                  className="text-sm text-muted-foreground transition-colors hover:text-foreground hover:underline underline-offset-4"
                 >
-                  {link.label}
-                </Link>
+                  Sign in
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpen(false);
+                    setAuthMode("register");
+                  }}
+                  className="text-sm text-muted-foreground transition-colors hover:text-foreground hover:underline underline-offset-4"
+                >
+                  Register
+                </button>
               </li>
-            ))}
-            <li className="flex gap-5 py-2 sm:hidden">
-              <button
-                type="button"
-                onClick={() => {
-                  setOpen(false);
-                  setAuthMode("login");
-                }}
-                className="text-sm text-muted-foreground transition-colors hover:text-foreground hover:underline underline-offset-4" 
-              >
-                Sign in
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setOpen(false);
-                  setAuthMode("register");
-                }}
-                className="text-sm text-muted-foreground transition-colors hover:text-foreground hover:underline underline-offset-4"
-              >
-                Register
-              </button>
-            </li>
-          </ul>
+            </ul>
+          </div>
         </nav>
       </div>
       {authMode && (

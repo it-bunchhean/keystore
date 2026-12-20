@@ -158,7 +158,7 @@ export function ProfileForm({ profile }: ProfileFormProps) {
             id={fieldId("firstName")}
             type="text"
             autoComplete="given-name"
-            className="h-[38px] rounded-md"
+            className="h-[38px] rounded-none"
             aria-invalid={errors.firstName ? true : undefined}
             aria-describedby={
               errors.firstName ? fieldId("firstName-error") : undefined
@@ -175,7 +175,7 @@ export function ProfileForm({ profile }: ProfileFormProps) {
             id={fieldId("lastName")}
             type="text"
             autoComplete="family-name"
-            className="h-[38px] rounded-md"
+            className="h-[38px] rounded-none"
             aria-invalid={errors.lastName ? true : undefined}
             aria-describedby={
               errors.lastName ? fieldId("lastName-error") : undefined
@@ -197,7 +197,7 @@ export function ProfileForm({ profile }: ProfileFormProps) {
           autoComplete="email"
           autoCapitalize="none"
           spellCheck={false}
-          className="h-[38px] rounded-md"
+          className="h-[38px] rounded-none"
           aria-invalid={errors.email ? true : undefined}
           aria-describedby={errors.email ? fieldId("email-error") : undefined}
           {...register("email")}
@@ -210,7 +210,7 @@ export function ProfileForm({ profile }: ProfileFormProps) {
             type="button"
             disabled
             aria-label="Country code: Cambodia +855"
-            className="flex h-[38px] shrink-0 cursor-default items-center gap-1.5 rounded-md border border-input bg-background px-3 text-sm text-foreground disabled:opacity-100"
+            className="flex h-[38px] shrink-0 cursor-default items-center gap-1.5 rounded-none border border-input bg-background px-3 text-sm text-foreground disabled:opacity-100"
           >
             <span aria-hidden="true" className="text-base leading-none">
               🇰🇭
@@ -228,7 +228,7 @@ export function ProfileForm({ profile }: ProfileFormProps) {
             aria-readonly="true"
             value={localPhoneNumber(profile.phone)}
             placeholder="Not provided"
-            className="h-[38px] flex-1 cursor-default rounded-md bg-muted/40 text-muted-foreground focus-visible:border-input"
+            className="h-[38px] flex-1 cursor-default rounded-none bg-muted/40 text-muted-foreground focus-visible:border-input"
           />
         </div>
       </FormField>
@@ -244,16 +244,12 @@ export function ProfileForm({ profile }: ProfileFormProps) {
             type="date"
             lang="en-GB"
             autoComplete="bday"
-            className="h-[38px] rounded-md pr-10 [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:right-0 [&::-webkit-calendar-picker-indicator]:h-full [&::-webkit-calendar-picker-indicator]:w-10 [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-0"
+            className="h-[38px] rounded-none  [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:right-0 [&::-webkit-calendar-picker-indicator]:h-full [&::-webkit-calendar-picker-indicator]:w-10 [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-0"
             aria-invalid={errors.dateOfBirth ? true : undefined}
             aria-describedby={
               errors.dateOfBirth ? fieldId("dateOfBirth-error") : undefined
             }
             {...register("dateOfBirth")}
-          />
-          <Calendar
-            className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
-            aria-hidden="true"
           />
         </div>
       </FormField>
@@ -263,7 +259,7 @@ export function ProfileForm({ profile }: ProfileFormProps) {
         variant="solid"
         size="lg"
         disabled={isSubmitting}
-        className="mt-2 h-11 w-full rounded-md bg-primary text-primary-foreground hover:bg-primary/90 hover:no-underline active:scale-[0.99]"
+        className="mt-2 h-11 w-full rounded-none bg-primary text-primary-foreground hover:bg-primary/90 hover:no-underline active:scale-[0.99]"
       >
         {isSubmitting && <Loader2 className="animate-spin" aria-hidden="true" />}
         {isSubmitting ? "Saving…" : "Save"}

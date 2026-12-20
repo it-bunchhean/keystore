@@ -137,7 +137,7 @@ export function NotificationForm({ initialPreferences }: NotificationFormProps) 
           type="submit"
           variant="solid"
           disabled={saving}
-          className="h-10 min-w-[112px] rounded-md bg-primary px-8 text-primary-foreground hover:bg-primary/90 hover:no-underline active:scale-[0.99]"
+          className="h-10 min-w-[112px] rounded-none bg-primary px-8 text-primary-foreground hover:bg-primary/90 hover:no-underline active:scale-[0.99]"
         >
           {saving && <Loader2 className="animate-spin" aria-hidden="true" />}
           {saving ? "Saving…" : "Save"}

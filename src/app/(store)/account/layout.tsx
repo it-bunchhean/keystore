@@ -9,7 +9,7 @@ export default async function AccountLayout({
   if (!user) redirect("/?auth=login");
 
   return (
-    <div className="bg-surface/60">
+    <div className="bg-white">
       <div className="container pb-24 pt-8 sm:pt-12">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 lg:flex-row lg:items-start lg:gap-8">
           <AccountSidebar
