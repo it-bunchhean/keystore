@@ -65,7 +65,7 @@ export function Hero({ product, colorway }: HeroProps) {
               title={`${product.name} in ${colorway.name}`}
               priority
               sizes="(min-width: 1280px) 1232px, 100vw"
-              className="aspect-[16/10] rounded-none sm:aspect-[16/9]"
+              className="aspect-[16/10] rounded-sm sm:aspect-[16/9]"
               interactive
             />
           </Link>

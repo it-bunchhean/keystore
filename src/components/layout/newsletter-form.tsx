@@ -52,7 +52,7 @@ export function NewsletterForm() {
       <label htmlFor={id} className="sr-only">
         Email address
       </label>
-      <div className="flex border border-foreground/30 focus-within:border-border">
+      <div className="flex border border-foreground/30 focus-within:border-border rounded-sm">
         <input
           id={id}
           type="email"

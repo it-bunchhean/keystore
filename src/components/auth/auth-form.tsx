@@ -260,7 +260,7 @@ export function AuthForm({
           <Input
             id={id("username")}
             name="username"
-            className="rounded-none"
+            className="rounded-sm"
             autoComplete="username"
             autoCapitalize="none"
             spellCheck={false}
@@ -279,7 +279,7 @@ export function AuthForm({
           name="email"
           type="email"
           inputMode="email"
-          className="rounded-none"
+          className="rounded-sm"
           autoComplete="email"
           autoCapitalize="none"
           spellCheck={false}
@@ -303,7 +303,7 @@ export function AuthForm({
               <Input
                 id={id("firstName")}
                 name="firstName"
-                className="rounded-none"
+                className="rounded-sm"
                 autoComplete="given-name"
                 autoCapitalize="words"
                 required
@@ -321,7 +321,7 @@ export function AuthForm({
               <Input
                 id={id("lastName")}
                 name="lastName"
-                className="rounded-none"
+                className="rounded-sm"
                 autoComplete="family-name"
                 autoCapitalize="words"
                 required
@@ -344,7 +344,7 @@ export function AuthForm({
               name="phoneNumber"
               type="tel"
               inputMode="tel"
-              className="rounded-none"
+              className="rounded-sm"
               autoComplete="tel"
               disabled={submitting}
               placeholder="+85512345678"
@@ -385,7 +385,7 @@ export function AuthForm({
             required
             disabled={submitting}
             maxLength={mode === "register" ? MAX_PASSWORD_LENGTH : undefined}
-            className="pr-11 rounded-none"
+            className="pr-11 rounded-sm"
             value={values.password}
             onChange={update("password")}
             {...fieldProps("password", mode === "register")}
@@ -411,7 +411,7 @@ export function AuthForm({
           <Input
             id={id("confirm")}
             name="confirm-password"
-            className="rounded-none"
+            className="rounded-sm"
             type={showPassword ? "text" : "password"}
             autoComplete="new-password"
             required
@@ -436,7 +436,7 @@ export function AuthForm({
         type="submit"
         variant="solid"
         size="lg"
-        className="mt-1 w-full rounded-none"
+        className="mt-1 w-full rounded-sm"
         disabled={submitting}
       >
         {submitting && <Loader2 className="animate-spin" aria-hidden="true" />}

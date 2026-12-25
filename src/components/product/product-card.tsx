@@ -20,7 +20,7 @@ export function ProductCard({ product }: { product: Product }) {
             colorway={colorway}
             src={product.images[0]}
             title={`${product.name} in ${colorway.name}`}
-            className="aspect-[4/3] sm:aspect-square"
+            className="aspect-[4/3] rounded-sm sm:aspect-square"
             interactive
           />
           {(product.badge || !product.inStock) && (
