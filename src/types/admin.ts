@@ -1,3 +1,5 @@
+import type { KeyboardLayout, Product, ProductSpec, SwitchType } from "./product";
+
 /** Admin-only domain types. The storefront never imports these directly. */
 
 export type AdminRole = "admin";
@@ -133,4 +135,99 @@ export interface AdminOverview {
   recentOrders: AdminOrder[];
   lowStock: AdminInventoryItem[];
   topProducts: AdminTopProduct[];
+}
+
+export interface AdminCategory {
+  id: string;
+  name: string;
+  slug: string;
+  description: string | null;
+  imageUrl: string | null;
+  isActive: boolean;
+}
+
+export interface AdminCategoryInput {
+  name: string;
+  slug: string;
+  description?: string | null;
+  imageUrl?: string | null;
+}
+
+export interface AdminColorway {
+  id: string;
+  name: string;
+  color: string | null;
+  imageUrl: string | null;
+}
+
+export interface AdminProduct {
+  id: string;
+  slug: string;
+  name: string;
+  brand: string | null;
+  tagline: string | null;
+  description: string | null;
+  price: number;
+  currency: string;
+  layout: KeyboardLayout | null;
+  switchType: SwitchType | null;
+  categoryId: string | null;
+  badge: Product["badge"];
+  status: InventoryStatus;
+  featured: boolean;
+  inStock: boolean;
+  stockQuantity: number;
+  highlights: string[];
+  specs: ProductSpec[];
+  images: string[];
+  colorways: AdminColorway[];
+  rating: number;
+  reviewCount: number;
+}
+
+export interface AdminProductInput {
+  name: string;
+  brand?: string | null;
+  slug: string;
+  tagline?: string | null;
+  description?: string | null;
+  price: number;
+  currency?: string | null;
+  layout?: KeyboardLayout | null;
+  switchType?: SwitchType | null;
+  categoryId: string;
+  highlights: string[];
+  specs: ProductSpec[];
+  images: string[];
+  featured: boolean;
+  badge?: Product["badge"] | null;
+  status: InventoryStatus;
+}
+
+export interface AdminVariant {
+  id: string;
+  productId: string;
+  sku: string;
+  name: string;
+  color: string | null;
+  imageUrl: string | null;
+  layout: KeyboardLayout | null;
+  switchType: SwitchType | null;
+  price: number;
+  currency: string;
+  stock: number;
+  reserved: number;
+  active: boolean;
+}
+
+export interface AdminVariantInput {
+  sku: string;
+  name?: string | null;
+  color?: string | null;
+  imageUrl?: string | null;
+  layout?: KeyboardLayout | null;
+  switchType?: SwitchType | null;
+  price: number;
+  currency?: string | null;
+  stock: number;
 }

@@ -7,7 +7,7 @@ import { Slider } from "@/components/ui/slider";
 import { cn } from "@/lib/utils";
 import type { KeyboardLayout, Product, ProductSort, SwitchType } from "@/types";
 
-const layouts: KeyboardLayout[] = ["60%", "65%", "75%"];
+const layouts: KeyboardLayout[] = ["60%", "65%", "75%", "TKL", "96%", "100%"];
 const switches: SwitchType[] = ["Linear", "Tactile", "Clicky"];
 const sortOptions: { value: ProductSort; label: string }[] = [
   { value: "featured", label: "Featured" },

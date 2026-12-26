@@ -1,4 +1,4 @@
-export type KeyboardLayout = "60%" | "65%" | "75%";
+export type KeyboardLayout = "60%" | "65%" | "75%" | "TKL" | "96%" | "100%";
 
 export type SwitchType = "Linear" | "Tactile" | "Clicky";
 
