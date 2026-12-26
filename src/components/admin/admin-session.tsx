@@ -20,7 +20,7 @@ interface AdminSessionContextValue {
 const AdminSessionContext = createContext<AdminSessionContextValue | null>(null);
 
 /**
- * In-memory admin session for the mock dashboard.
+ * In-memory admin session for the dashboard.
  *
  * Deliberately does not persist credentials or tokens. A hard refresh signs the
  * admin out again. TODO(spring-boot): replace this with the real, server-side
@@ -35,7 +35,10 @@ export function AdminSessionProvider({ children }: { children: ReactNode }) {
     return session.user;
   }, []);
 
-  const signOut = useCallback(() => setUser(null), []);
+  const signOut = useCallback(() => {
+    adminService.signOut();
+    setUser(null);
+  }, []);
 
   const value = useMemo<AdminSessionContextValue>(
     () => ({ user, signIn, signOut }),

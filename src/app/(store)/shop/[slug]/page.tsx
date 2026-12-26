@@ -10,10 +10,7 @@ interface ProductPageProps {
   params: { slug: string };
 }
 
-export async function generateStaticParams() {
-  const products = await productService.list();
-  return products.map((product) => ({ slug: product.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,

@@ -55,6 +55,7 @@ export async function apiFetch<T>(
       ...init,
       credentials: "include",
       headers,
+      cache: init.cache ?? "no-store",
     });
   } catch {
     throw new ApiError(

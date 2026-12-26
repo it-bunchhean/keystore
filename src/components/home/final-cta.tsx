@@ -54,7 +54,7 @@ export function FinalCta({ product, colorway }: FinalCtaProps) {
               src={product.images[1] ?? product.images[0]}
               title={`${product.name} in ${colorway.name}`}
               sizes="(min-width: 1024px) 40vw, 100vw"
-              className="aspect-[4/3]"
+              className="aspect-[4/3] rounded-sm"
               interactive
             />
           </Link>

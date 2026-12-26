@@ -9,6 +9,8 @@ export const metadata: Metadata = {
     "Browse the full KeyStore collection of premium mechanical keyboards.",
 };
 
+export const dynamic = "force-dynamic";
+
 export default async function ShopPage() {
   const products = await productService.list();
 
