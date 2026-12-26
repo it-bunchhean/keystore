@@ -2,6 +2,9 @@
 node_modules
 uploads
 
+# AI configuration
+.ai/
+
 # next.js
 .next
 out
