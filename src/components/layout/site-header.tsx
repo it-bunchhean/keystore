@@ -102,11 +102,6 @@ export function SiteHeader({ user }: SiteHeaderProps) {
     setSearchOpen(false);
   };
 
-  const toggleSearch = () => {
-    setSearchOpen((value) => !value);
-    setOpen(false);
-  };
-
   const submitSearch = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const trimmed = query.trim();
@@ -116,10 +111,14 @@ export function SiteHeader({ user }: SiteHeaderProps) {
   };
 
   return (
-    <header
-      className={`sticky top-0 z-40 border-b bg-background transition-colors duration-300 ${scrolled ? "border-border" : "border-transparent"}`}
-    >
-      <div className="container grid h-16 grid-cols-[1fr_auto_1fr] items-center">
+    <>
+      <div className="font-inter bg-neutral-950 px-3 py-2 text-center text-[10px] font-medium uppercase tracking-wide text-white sm:text-xs">
+        Thoughtfully built keyboards for everyday typing
+      </div>
+      <header
+        className={`font-inter sticky top-0 z-40 border-b bg-background transition-colors duration-300 ${scrolled ? "border-border" : "border-transparent"}`}
+      >
+      <div className="mx-auto grid h-14 w-full max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center px-4 sm:h-[68px] sm:px-[4%]">
         <div className="flex items-center">
           <Button
             variant="default"
@@ -128,6 +127,7 @@ export function SiteHeader({ user }: SiteHeaderProps) {
             aria-expanded={open}
             aria-controls="site-menu"
             onClick={toggleMenu}
+            className="size-11 lg:hidden"
           >
             {/* CHANGED: both icons stacked, crossfade + rotate instead of instant swap */}
             <span className="relative block size-5" aria-hidden="true">
@@ -139,32 +139,23 @@ export function SiteHeader({ user }: SiteHeaderProps) {
               />
             </span>
           </Button>
+          <nav aria-label="Keyboard categories" className="hidden lg:block">
+            <ul className="flex items-center gap-4 text-[13px] font-bold uppercase">
+              <li><Link href="/shop" className="transition-colors hover:underline">Keyboards</Link></li>
+              <li><Link href="/shop" className="text-neutral-600 transition-colors hover:underline">Accessories</Link></li>
+            </ul>
+          </nav>
         </div>
 
-        <Logo />
+        <Logo className="text-base sm:text-xl" />
 
         <div className="flex items-center justify-end gap-2">
-          <Button
-            type="button"
-            variant="default"
-            size="icon"
-            aria-label={searchOpen ? "Close search" : "Open search"}
-            aria-expanded={searchOpen}
-            aria-controls="site-search"
-            onClick={toggleSearch}
-          >
-            {/* CHANGED: same crossfade for search/close */}
-            <span className="relative block size-5" aria-hidden="true">
-              <Search
-                className={`absolute inset-0 size-5 transition-all duration-300 ease-out motion-reduce:transition-none ${searchOpen ? "-rotate-90 scale-75 opacity-0" : "rotate-0 scale-100 opacity-100"}`}
-              />
-              <X
-                className={`absolute inset-0 size-5 transition-all duration-300 ease-out motion-reduce:transition-none ${searchOpen ? "rotate-0 scale-100 opacity-100" : "rotate-90 scale-75 opacity-0"}`}
-              />
-            </span>
-          </Button>
+          <form role="search" onSubmit={submitSearch} className="mr-1 hidden h-9 items-center gap-2 bg-neutral-100 px-3 sm:flex">
+            <Search className="size-4 shrink-0" aria-hidden="true" />
+            <input aria-label="Search products" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search" className="w-28 bg-transparent text-[13px] outline-none placeholder:text-neutral-600" />
+          </form>
 
-          <Button asChild variant="default" size="icon" className="relative">
+          <Button asChild variant="default" size="icon" className="relative size-11">
             <Link
               href="/cart"
               aria-label={`Cart${hydrated && itemCount > 0 ? `, ${itemCount} items` : ""}`}
@@ -188,7 +179,7 @@ export function SiteHeader({ user }: SiteHeaderProps) {
                 variant="default"
                 size="icon"
                 aria-label="Account"
-                className="hidden sm:inline-flex"
+                className="hidden size-11 sm:inline-flex"
                 onClick={() => setAuthMode("register")}
               >
                 <User className="size-5" />
@@ -197,6 +188,15 @@ export function SiteHeader({ user }: SiteHeaderProps) {
           </div>
         </div>
       </div>
+
+      <nav aria-label="Shop collections" className="hidden border-t border-neutral-200 lg:block">
+        <ul className="mx-auto flex h-10 max-w-[1600px] items-center gap-8 px-[4%] text-[13px]">
+          <li><Link href="/#new" className="hover:underline">New In ▾</Link></li>
+          <li><Link href="/#categories" className="hover:underline">Layouts ▾</Link></li>
+          <li><Link href="/#categories" className="hover:underline">Accessories ▾</Link></li>
+          <li><Link href="/#more" className="hover:underline">Collections ▾</Link></li>
+        </ul>
+      </nav>
 
       <div
         className={`grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none ${searchOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
@@ -258,6 +258,18 @@ export function SiteHeader({ user }: SiteHeaderProps) {
                   </Link>
                 </li>
               ))}
+              <li className="sm:hidden">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpen(false);
+                    setSearchOpen(true);
+                  }}
+                  className="block py-2 text-sm text-muted-foreground hover:text-foreground"
+                >
+                  Search
+                </button>
+              </li>
               <li className="flex gap-5 py-2 sm:hidden">
                 <button
                   type="button"
@@ -298,6 +310,7 @@ export function SiteHeader({ user }: SiteHeaderProps) {
           }}
         />
       )}
-    </header>
+      </header>
+    </>
   );
 }

@@ -47,6 +47,7 @@ const config: Config = {
         surface: "hsl(var(--surface))",
         stage: "hsl(var(--stage))",
         ink: "hsl(var(--ink))",
+        brand: "hsl(var(--brand))",
       },
       borderRadius: {
         lg: "var(--radius)",

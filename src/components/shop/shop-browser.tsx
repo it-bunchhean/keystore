@@ -1,6 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+} from "react";
 import { ProductGrid } from "@/components/product/product-grid";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
@@ -24,81 +30,159 @@ const currency = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 0,
 });
 
-interface FilterChipsProps<T extends string> {
+const headingClass =
+  "text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground";
+
+const focusClass =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+
+interface OptionProps {
   label: string;
-  options: T[];
-  value: T | null;
-  onChange: (value: T | null) => void;
+  count: number;
+  active: boolean;
+  onClick: () => void;
+  className?: string;
 }
 
-function FilterChips<T extends string>({
-  label,
-  options,
-  value,
-  onChange,
-}: FilterChipsProps<T>) {
+/** A filter toggle that shows how many keyboards it would return. */
+function Option({ label, count, active, onClick, className }: OptionProps) {
   return (
-    <fieldset className="min-w-0">
-      <legend className="mb-2 text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground">
-        {label}
-      </legend>
-      <div className="flex flex-wrap gap-2">
-        {options.map((option) => {
-          const active = option === value;
-          return (
-            <button
-              key={option}
-              type="button"
-              aria-pressed={active}
-              onClick={() => onChange(active ? null : option)}
-              className={cn(
-                "rounded-none border px-4 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                active
-                  ? "border-foreground bg-foreground text-background"
-                  : "border-border hover:border-foreground/60",
-              )}
-            >
-              {option}
-            </button>
-          );
-        })}
-      </div>
-    </fieldset>
+    <button
+      type="button"
+      aria-pressed={active}
+      disabled={count === 0 && !active}
+      onClick={onClick}
+      className={cn(
+        "flex items-center justify-between gap-2 border px-3 py-2 text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-35",
+        focusClass,
+        active
+          ? "border-foreground bg-foreground text-background"
+          : "border-border enabled:hover:border-foreground",
+        className,
+      )}
+    >
+      <span>{label}</span>
+      <span
+        className={cn(
+          "text-xs tabular-nums",
+          active ? "text-background/70" : "text-muted-foreground",
+        )}
+      >
+        {count}
+      </span>
+    </button>
   );
 }
 
-interface PriceFilterProps {
-  bounds: [number, number];
-  value: [number, number];
-  onChange: (value: [number, number]) => void;
-}
+function SortDropdown({
+  value,
+  onChange,
+}: {
+  value: ProductSort;
+  onChange: (value: ProductSort) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const current = sortOptions.find((option) => option.value === value);
 
-function PriceFilter({ bounds, value, onChange }: PriceFilterProps) {
-  const [min, max] = bounds;
+  // Focus the selected item on open, and close on an outside click
+  useEffect(() => {
+    if (!open) return;
+    rootRef.current
+      ?.querySelector<HTMLElement>('[aria-checked="true"]')
+      ?.focus();
+    const onPointerDown = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [open]);
+
+  const close = () => {
+    setOpen(false);
+    triggerRef.current?.focus();
+  };
+
+  const onMenuKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "Escape") return close();
+    if (event.key === "Tab") return setOpen(false);
+
+    const items = Array.from(
+      event.currentTarget.querySelectorAll<HTMLElement>("button"),
+    );
+    const index = items.indexOf(document.activeElement as HTMLElement);
+    const next = {
+      ArrowDown: (index + 1) % items.length,
+      ArrowUp: (index - 1 + items.length) % items.length,
+      Home: 0,
+      End: items.length - 1,
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    items[next].focus();
+  };
 
   return (
-    <fieldset className="w-full min-w-0 sm:w-72">
-      <legend className="mb-2 flex w-full items-baseline justify-between text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground">
-        <span>Price</span>
-        <span className="font-normal normal-case tracking-normal text-foreground">
-          {currency.format(value[0])} – {currency.format(value[1])}
+    <div ref={rootRef} className="relative">
+      <button
+        ref={triggerRef}
+        type="button"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        onClick={() => setOpen((previous) => !previous)}
+        className={cn(
+          "flex h-10 min-w-56 items-center justify-between gap-3 rounded-sm border bg-background px-3 text-sm transition-colors hover:border-foreground",
+          open ? "border-foreground" : "border-input",
+          focusClass,
+        )}
+      >
+        <span>
+          <span className="text-muted-foreground">Sort: </span>
+          <span className="font-medium">{current?.label}</span>
         </span>
-      </legend>
-      <Slider
-        min={min}
-        max={max}
-        step={PRICE_STEP}
-        value={value}
-        minStepsBetweenThumbs={1}
-        onValueChange={(next) => onChange([next[0], next[1]])}
-        aria-label="Price range"
-        className="py-2"
-      />
-      <div className="mt-1 flex justify-between text-xs text-muted-foreground">
-        <span>{currency.format(min)}</span>
-        <span>{currency.format(max)}</span>
-      </div>
-    </fieldset>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 16 16"
+          className={cn("h-4 w-4 transition-transform", open && "rotate-180")}
+        >
+          <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" />
+        </svg>
+      </button>
+
+      {open && (
+        <div
+          role="menu"
+          aria-label="Sort by"
+          onKeyDown={onMenuKeyDown}
+          className="absolute right-0 top-full z-20 mt-2 w-full rounded-sm border border-border bg-background p-1 shadow-lg"
+        >
+          {sortOptions.map((option) => {
+            const selected = option.value === value;
+            return (
+              <button
+                key={option.value}
+                type="button"
+                role="menuitemradio"
+                aria-checked={selected}
+                tabIndex={-1}
+                onClick={() => {
+                  onChange(option.value);
+                  close();
+                }}
+                className={cn(
+                  "flex w-full items-center justify-between rounded-sm px-3 py-2 text-left text-sm hover:bg-muted focus:bg-muted focus:outline-none",
+                  selected && "font-medium",
+                )}
+              >
+                {option.label}
+                {selected && <span aria-hidden="true">✓</span>}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -108,6 +192,8 @@ export function ShopBrowser({ products }: { products: Product[] }) {
   const [sort, setSort] = useState<ProductSort>("featured");
   // null means "no price filter" (full range)
   const [priceRange, setPriceRange] = useState<[number, number] | null>(null);
+  // Only affects small screens; the sidebar is always visible on large ones
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   // Full price range of the catalog, rounded to the slider step
   const priceBounds = useMemo<[number, number]>(() => {
@@ -126,106 +212,198 @@ export function ShopBrowser({ products }: { products: Product[] }) {
     priceRange !== null &&
     (priceRange[0] > priceBounds[0] || priceRange[1] < priceBounds[1]);
 
-  const visible = useMemo(() => {
+  const { visible, layoutCounts, switchCounts } = useMemo(() => {
     const [minPrice, maxPrice] = priceRange ?? priceBounds;
-
-    const filtered = products.filter(
-      (product) =>
-        (!layout || product.layout === layout) &&
-        (!switchType || product.switchType === switchType) &&
-        product.price >= minPrice &&
-        product.price <= maxPrice,
+    const inPrice = products.filter(
+      (p) => p.price >= minPrice && p.price <= maxPrice,
     );
+    const matchesLayout = (p: Product) => !layout || p.layout === layout;
+    const matchesSwitch = (p: Product) =>
+      !switchType || p.switchType === switchType;
 
-    const sorted = [...filtered];
+    const sorted = inPrice.filter((p) => matchesLayout(p) && matchesSwitch(p));
     if (sort === "price-asc") sorted.sort((a, b) => a.price - b.price);
     if (sort === "price-desc") sorted.sort((a, b) => b.price - a.price);
     if (sort === "rating") sorted.sort((a, b) => b.rating - a.rating);
-    return sorted;
+
+    // Each group's counts ignore its own selection, so you can see the
+    // alternatives before switching.
+    return {
+      visible: sorted,
+      layoutCounts: new Map(
+        layouts.map((option) => [
+          option,
+          inPrice.filter((p) => p.layout === option && matchesSwitch(p)).length,
+        ]),
+      ),
+      switchCounts: new Map(
+        switches.map((option) => [
+          option,
+          inPrice.filter((p) => p.switchType === option && matchesLayout(p))
+            .length,
+        ]),
+      ),
+    };
   }, [products, layout, switchType, sort, priceRange, priceBounds]);
 
-  const hasFilters = layout !== null || switchType !== null || priceActive;
+  const clearFilters = () => {
+    setLayout(null);
+    setSwitchType(null);
+    setPriceRange(null);
+  };
+
+  const activeFilters = [
+    layout && {
+      key: "layout",
+      label: layout,
+      remove: () => setLayout(null),
+    },
+    switchType && {
+      key: "switch",
+      label: switchType,
+      remove: () => setSwitchType(null),
+    },
+    priceActive && {
+      key: "price",
+      label: `${currency.format(activePrice[0])} – ${currency.format(activePrice[1])}`,
+      remove: () => setPriceRange(null),
+    },
+  ].filter((filter) => !!filter);
 
   return (
-    <div>
-      <div className="flex flex-col gap-6 border-b border-border py-6 lg:flex-row lg:items-end lg:justify-between">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:gap-10">
-          <div className="flex flex-col gap-6 sm:flex-row sm:gap-10">
-            <FilterChips
-              label="Layout"
-              options={layouts}
-              value={layout}
-              onChange={setLayout}
-            />
-            <FilterChips
-              label="Switch"
-              options={switches}
-              value={switchType}
-              onChange={setSwitchType}
-            />
+    <div className="py-6 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10">
+      <button
+        type="button"
+        aria-expanded={filtersOpen}
+        aria-controls="shop-filters"
+        onClick={() => setFiltersOpen((open) => !open)}
+        className={cn(
+          "flex w-full items-center justify-between border border-border px-4 py-3 text-sm font-medium lg:hidden",
+          focusClass,
+        )}
+      >
+        <span>
+          Filters
+          {activeFilters.length > 0 && ` (${activeFilters.length})`}
+        </span>
+        <span aria-hidden="true">{filtersOpen ? "−" : "+"}</span>
+      </button>
+
+      <aside
+        id="shop-filters"
+        aria-label="Filters"
+        className={cn(
+          "mt-4 space-y-8 lg:sticky lg:top-6 lg:mt-0 lg:block lg:self-start",
+          !filtersOpen && "hidden",
+        )}
+      >
+        <fieldset className="min-w-0">
+          <legend className={cn(headingClass, "mb-3")}>Layout</legend>
+          <div className="grid grid-cols-2 gap-2">
+            {layouts.map((option) => (
+              <Option
+                key={option}
+                label={option}
+                count={layoutCounts.get(option) ?? 0}
+                active={layout === option}
+                onClick={() => setLayout(layout === option ? null : option)}
+              />
+            ))}
           </div>
+        </fieldset>
 
-          {canFilterPrice && (
-            <PriceFilter
-              bounds={priceBounds}
-              value={activePrice}
-              onChange={setPriceRange}
-            />
-          )}
-        </div>
-
-        <div className="flex items-end gap-3">
-          <div>
-            <label
-              htmlFor="shop-sort"
-              className="mb-2 block text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground"
-            >
-              Sort by
-            </label>
-            <select
-              id="shop-sort"
-              value={sort}
-              onChange={(event) => setSort(event.target.value as ProductSort)}
-              className="h-10 rounded-none border border-input bg-background px-3 text-sm focus-visible:border-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-            >
-              {sortOptions.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
+        <fieldset className="min-w-0">
+          <legend className={cn(headingClass, "mb-3")}>Switch</legend>
+          <div className="grid gap-2">
+            {switches.map((option) => (
+              <Option
+                key={option}
+                label={option}
+                count={switchCounts.get(option) ?? 0}
+                active={switchType === option}
+                onClick={() =>
+                  setSwitchType(switchType === option ? null : option)
+                }
+              />
+            ))}
           </div>
-          {hasFilters && (
-            <Button
-              variant="ghost"
-              onClick={() => {
-                setLayout(null);
-                setSwitchType(null);
-                setPriceRange(null);
-              }}
-            >
-              Clear
-            </Button>
-          )}
-        </div>
-      </div>
+        </fieldset>
 
-      <p className="mt-6 text-sm text-muted-foreground" role="status" aria-live="polite">
-        {visible.length} {visible.length === 1 ? "keyboard" : "keyboards"}
-      </p>
-
-      <div className="mt-8">
-        {visible.length > 0 ? (
-          <ProductGrid products={visible} />
-        ) : (
-          <div className="rounded-2xl border border-dashed border-border py-20 text-center">
-            <p className="font-medium">No keyboards match these filters.</p>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Try removing a filter to see the full collection.
+        {canFilterPrice && (
+          <fieldset className="min-w-0">
+            <legend className={cn(headingClass, "mb-3")}>Price</legend>
+            <p className="mb-3 text-lg font-medium tabular-nums">
+              {currency.format(activePrice[0])} –{" "}
+              {currency.format(activePrice[1])}
             </p>
+            <Slider
+              min={priceBounds[0]}
+              max={priceBounds[1]}
+              step={PRICE_STEP}
+              value={activePrice}
+              minStepsBetweenThumbs={1}
+              onValueChange={(next) => setPriceRange([next[0], next[1]])}
+              aria-label="Price range"
+              className="py-2"
+            />
+          </fieldset>
+        )}
+      </aside>
+
+      <section aria-label="Results" className="mt-6 min-w-0 lg:mt-0">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
+          <p className="text-sm" role="status" aria-live="polite">
+            <span className="text-2xl font-semibold tabular-nums">
+              {visible.length}
+            </span>{" "}
+            <span className="text-muted-foreground">
+              {visible.length === 1 ? "keyboard" : "keyboards"}
+            </span>
+          </p>
+          <SortDropdown value={sort} onChange={setSort} />
+        </div>
+
+        {activeFilters.length > 0 && (
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            {activeFilters.map((filter) => (
+              <button
+                key={filter.key}
+                type="button"
+                onClick={filter.remove}
+                aria-label={`Remove filter: ${filter.label}`}
+                className={cn(
+                  "flex items-center gap-2 bg-muted px-3 py-1.5 text-sm hover:bg-muted/70",
+                  focusClass,
+                )}
+              >
+                {filter.label}
+                <span aria-hidden="true">×</span>
+              </button>
+            ))}
+            <Button variant="ghost" onClick={clearFilters}>
+              Clear all
+            </Button>
           </div>
         )}
-      </div>
+
+        <div className="mt-6">
+          {visible.length > 0 ? (
+            <ProductGrid products={visible} />
+          ) : (
+            <div className="border border-dashed border-border px-6 py-20 text-center">
+              <p className="font-medium">No keyboards match these filters.</p>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Try removing a filter to see the full collection.
+              </p>
+              {activeFilters.length > 0 && (
+                <Button className="mt-6" onClick={clearFilters}>
+                  Clear all filters
+                </Button>
+              )}
+            </div>
+          )}
+        </div>
+      </section>
     </div>
   );
 }

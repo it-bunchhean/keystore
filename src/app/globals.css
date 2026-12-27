@@ -2,6 +2,18 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+}
+
+.font-inter {
+  font-family: Inter, Arial, sans-serif;
+}
+
 @layer base {
   :root {
     --background: 40 20% 99.5%;
@@ -9,6 +21,7 @@
     --surface: 40 10% 96.5%;
     --stage: 40 5% 91%;
     --ink: 0 0% 4%;
+    --brand: 11 72% 44%;
     --primary: 0 0% 6%;
     --primary-foreground: 0 0% 100%;
     --secondary: 40 8% 95%;

@@ -15,13 +15,13 @@ export default async function ShopPage() {
   const products = await productService.list();
 
   return (
-    <div className="container pb-24 pt-12 sm:pt-20">
-      <SectionHeading
+    <div className="container pb-24 pt-10">
+      {/* <SectionHeading
         as="h1"
         title="The Collection"
         description="Six keyboards, one standard of craft. Filter by layout or switch feel to find yours."
-        className="mb-14"
-      />
+        className="mb-0"
+      /> */}
       <ShopBrowser products={products} />
     </div>
   );

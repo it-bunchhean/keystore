@@ -5,6 +5,8 @@ uploads
 # AI configuration
 .ai/
 
+designs/*
+
 # next.js
 .next
 out
