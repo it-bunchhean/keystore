@@ -10,7 +10,7 @@ export function SiteFooter() {
   const companyColumn = footerColumns.find((column) => column.title === "Company");
 
   return (
-    <footer className="font-inter mt-14 border-t border-neutral-200 bg-white text-neutral-950 sm:mt-20" aria-labelledby="footer-heading">
+    <footer className="font-inter mt-14 bg-white text-neutral-950 sm:mt-20" aria-labelledby="footer-heading">
       <h2 id="footer-heading" className="sr-only">Footer</h2>
       <div className="mx-auto max-w-[1600px] px-4 py-10 sm:px-[4%] sm:py-14">
         <div className="grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-3 lg:grid-cols-6 lg:gap-8">
@@ -24,7 +24,6 @@ export function SiteFooter() {
           </div>
           <div className="space-y-7">
             {supportColumn && <FooterColumn title="Customer Service" links={supportColumn.links} />}
-            {companyColumn && <FooterColumn title="Company" links={companyColumn.links} />}
           </div>
           <div>
             <h3 className="mb-4 text-xs font-bold uppercase tracking-wider">We Accept</h3>

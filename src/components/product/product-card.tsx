@@ -18,22 +18,17 @@ export function ProductCard({ product }: { product: Product }) {
         >
           <div className="relative overflow-hidden rounded-none">
             <KeyboardImage
-              layout={product.layout}
-              colorway={colorway}
               src={product.images[0]}
               title={`${product.name} in ${colorway.name}`}
-              className="aspect-[3/4] rounded-sm"
-              interactive
+              className="aspect-[3/4] rounded-none"
             />
             {product.images[1] && (
-            <KeyboardImage
-              layout={product.layout}
-              colorway={colorway}
-              src={product.images[1]}
-              title={`${product.name} alternate view`}
-              className="pointer-events-none absolute inset-0 aspect-[3/4] rounded-sm opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
-              sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-            />
+              <KeyboardImage
+                src={product.images[1]}
+                title={`${product.name} alternate view`}
+                className="pointer-events-none absolute inset-0 aspect-[3/4] opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
+                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+              />
             )}
             {(product.badge || !product.inStock) && (
               <Badge

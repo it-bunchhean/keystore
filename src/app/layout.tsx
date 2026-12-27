@@ -5,7 +5,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: `${siteConfig.name} — Premium Mechanical Keyboards`,
+    default: `${siteConfig.name} ∙ Premium Keyboards Online Store`,
     template: `%s — ${siteConfig.name}`,
   },
   description: siteConfig.tagline,

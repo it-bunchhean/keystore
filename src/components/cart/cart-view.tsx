@@ -78,8 +78,6 @@ export function CartView({ products }: { products: Product[] }) {
                 className="w-28 shrink-0 overflow-hidden rounded-none sm:w-36"
               >
                 <KeyboardImage
-                  layout={product.layout}
-                  colorway={colorway}
                   src={product.images[0]}
                   title={`${product.name} in ${colorway.name}`}
                   sizes="(min-width: 640px) 144px, 112px"

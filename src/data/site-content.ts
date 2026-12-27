@@ -3,8 +3,8 @@ import { Facebook, Instagram, Twitter, Youtube } from "lucide-react";
 /** Static marketing copy and navigation. Not API data. */
 
 export const siteConfig = {
-  name: "KeyStore",
-  tagline: "Crafting premium mechanical keyboards for creators and professionals.",
+  name: "keystore",
+  tagline: "Online premium store for mechanical keyboards for creators and professionals.",
   year: 2026,
 };
 

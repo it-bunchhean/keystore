@@ -199,7 +199,6 @@ export function SiteHeader({ user }: SiteHeaderProps) {
       <div
         className={`grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none ${searchOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
       >
-        {/* CHANGED: border moved to inner wrapper so it's clipped when closed (no 1px gap / color flash) */}
         <div
           id="site-search"
           ref={searchRef}

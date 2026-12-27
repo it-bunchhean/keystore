@@ -26,7 +26,6 @@ import {
   seedRevenueSeries,
 } from "./admin";
 import { products } from "./products";
-import { testimonials } from "./testimonials";
 
 /** Simulates network latency so loading states can be exercised. */
 const delay = (ms = 250) => new Promise<void>((resolve) => setTimeout(resolve, ms));
@@ -65,13 +64,6 @@ export const mockProductService: ProductService = {
   async getBySlug(slug) {
     await delay();
     return products.find((product) => product.slug === slug) ?? null;
-  },
-};
-
-export const mockContentService: ContentService = {
-  async getTestimonials() {
-    await delay();
-    return testimonials;
   },
 };
 

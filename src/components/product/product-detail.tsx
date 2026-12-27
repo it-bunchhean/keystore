@@ -30,32 +30,20 @@ export function ProductDetail({ product }: { product: Product }) {
   }, [added]);
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
+    <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr]  lg:gap-16">
       <div className="space-y-4">
         <KeyboardImage
-          layout={product.layout}
-          colorway={colorway}
           src={product.images[0]}
           title={`${product.name} in ${colorway.name}`}
           priority
           sizes="(min-width: 1024px) 56vw, 100vw"
           className="aspect-[5/4] rounded-none"
         />
-        {product.images[1] ? (
+        {product.images[1] && (
           <KeyboardImage
-            layout={product.layout}
-            colorway={colorway}
             src={product.images[1]}
             title={`${product.name} side view`}
             sizes="(min-width: 1024px) 56vw, 100vw"
-            className="aspect-[16/7] rounded-none"
-          />
-        ) : (
-          <KeyboardImage
-            layout={product.layout}
-            colorway={colorway}
-            view="flat"
-            title={`${product.name} top view`}
             className="aspect-[16/7] rounded-none"
           />
         )}

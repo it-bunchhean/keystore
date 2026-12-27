@@ -226,8 +226,6 @@ export function ShopBrowser({ products }: { products: Product[] }) {
     if (sort === "price-desc") sorted.sort((a, b) => b.price - a.price);
     if (sort === "rating") sorted.sort((a, b) => b.rating - a.rating);
 
-    // Each group's counts ignore its own selection, so you can see the
-    // alternatives before switching.
     return {
       visible: sorted,
       layoutCounts: new Map(
@@ -271,7 +269,7 @@ export function ShopBrowser({ products }: { products: Product[] }) {
   ].filter((filter) => !!filter);
 
   return (
-    <div className="py-6 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10">
+    <div className="py-6 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]  lg:gap-10">
       <button
         type="button"
         aria-expanded={filtersOpen}
@@ -304,6 +302,7 @@ export function ShopBrowser({ products }: { products: Product[] }) {
               <Option
                 key={option}
                 label={option}
+                className="rounded-sm"
                 count={layoutCounts.get(option) ?? 0}
                 active={layout === option}
                 onClick={() => setLayout(layout === option ? null : option)}
@@ -319,6 +318,7 @@ export function ShopBrowser({ products }: { products: Product[] }) {
               <Option
                 key={option}
                 label={option}
+                className="rounded-sm"
                 count={switchCounts.get(option) ?? 0}
                 active={switchType === option}
                 onClick={() =>
@@ -370,9 +370,8 @@ export function ShopBrowser({ products }: { products: Product[] }) {
                 key={filter.key}
                 type="button"
                 onClick={filter.remove}
-                aria-label={`Remove filter: ${filter.label}`}
                 className={cn(
-                  "flex items-center gap-2 bg-muted px-3 py-1.5 text-sm hover:bg-muted/70",
+                  "flex items-center gap-2 bg-muted px-3 py-1.5 rounded-sm text-sm hover:bg-muted/70",
                   focusClass,
                 )}
               >
@@ -380,7 +379,7 @@ export function ShopBrowser({ products }: { products: Product[] }) {
                 <span aria-hidden="true">×</span>
               </button>
             ))}
-            <Button variant="ghost" onClick={clearFilters}>
+            <Button onClick={clearFilters}>
               Clear all
             </Button>
           </div>

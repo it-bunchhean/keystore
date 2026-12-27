@@ -90,7 +90,7 @@ export function StorefrontHome({ products }: StorefrontHomeProps) {
           height={1024}
           priority
           sizes="100vw"
-          className="block aspect-[27/10] min-h-[240px] w-full object-cover"
+          className="block aspect-[30/10] min-h-[240px] w-full object-cover"
         />
       </Link>
 
@@ -137,7 +137,7 @@ export function StorefrontHome({ products }: StorefrontHomeProps) {
               </h2>
               <p className="mt-1 text-sm text-neutral-700">New Year, new desk</p>
             </div>
-            <Link href="/shop" className="min-h-11 shrink-0 py-3 text-xs font-semibold sm:text-[13px]">
+            <Link href="/shop" className="min-h-11 shrink-0 py-3 text-xs font-normal hover:underline sm:text-[13px]">
               Shop Now
             </Link>
           </div>
@@ -164,7 +164,7 @@ export function StorefrontHome({ products }: StorefrontHomeProps) {
             <h2 id="arrivals-title" className="text-2xl font-extrabold uppercase">
               New arrivals
             </h2>
-            <Link href="/shop" className="min-h-11 shrink-0 py-3 text-xs font-semibold sm:text-[13px]">
+            <Link href="/shop" className="min-h-11 shrink-0 py-3 text-xs font-normal hover:underline sm:text-[13px]">
               Shop Now
             </Link>
           </div>
@@ -222,7 +222,7 @@ export function StorefrontHome({ products }: StorefrontHomeProps) {
                 </h2>
                 <p className="mt-1 text-sm text-neutral-700">Shop our collections</p>
               </div>
-              <Link href="/shop" className="min-h-11 shrink-0 py-3 text-xs font-semibold sm:text-[13px]">
+              <Link href="/shop" className="min-h-11 shrink-0 py-3 text-xs font-normal hover:underline sm:text-[13px]">
                 Shop Now
               </Link>
             </div>
@@ -251,15 +251,15 @@ export function StorefrontHome({ products }: StorefrontHomeProps) {
           <div className={`${gutter} mb-3 flex items-center justify-between gap-4`}>
             <div>
               <h2 id="looks-title" className="text-2xl font-extrabold uppercase">
-                #KeyStoreLooks
+                KeyStoreLooks
               </h2>
               <p className="mt-1 text-sm text-neutral-700">Real desks. Click and shop the look.</p>
             </div>
-            <Link href="/shop" className="min-h-11 shrink-0 py-3 text-xs font-semibold sm:text-[13px]">
+            <Link href="/shop" className="min-h-11 shrink-0 py-3 text-xs font-normal hover:underline sm:text-[13px]">
               Shop Now
             </Link>
           </div>
-          <div className="grid gap-1 sm:grid-cols-3">
+          <div className={`${gutter} grid gap-1 sm:grid-cols-3`}>
             {looksProducts.map((product) => (
               <Link
                 key={product.id}
@@ -269,7 +269,7 @@ export function StorefrontHome({ products }: StorefrontHomeProps) {
                 <ProductImage
                   src={getPrimaryImage(product)}
                   alt={`${product.name} keyboard on a desk`}
-                  sizes="(min-width: 640px) 33vw, 100vw"
+                  sizes="(min-width: 640px) 31vw, 92vw"
                   className="object-cover"
                 />
                 <span className="absolute bottom-3 right-3 bg-white px-3 py-2 text-xs">

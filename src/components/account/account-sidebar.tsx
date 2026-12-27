@@ -35,7 +35,7 @@ function SidebarLink({ item, active }: { item: NavItem; active: boolean }) {
         href={item.href}
         aria-current={active ? "page" : undefined}
         className={cn(
-          "flex items-center gap-2.5 rounded-md px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          "flex items-center gap-2.5 rounded-sm px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
           active && "bg-muted font-semibold text-foreground",
         )}
       >
@@ -61,7 +61,7 @@ export function AccountSidebar({ user }: AccountSidebarProps) {
 
   return (
     <aside className="w-full shrink-0 lg:w-[320px]" aria-label="Account navigation">
-      <div className="rounded-none border border-border bg-background p-4 shadow-soft">
+      <div className="rounded-sm border border-border bg-background p-4 ">
         <div className="px-1 pt-1">
           <p className="truncate text-base font-bold text-foreground">{fullName}</p>
           <p className="mt-0.5 truncate text-sm text-muted-foreground">
@@ -110,7 +110,7 @@ export function AccountSidebar({ user }: AccountSidebarProps) {
           onClick={() => {
             void logout();
           }}
-          className="mt-6 h-10 w-full rounded-none bg-primary px-5 text-primary-foreground hover:bg-primary/90 hover:no-underline active:scale-[0.99]"
+          className="mt-6 h-10 w-full rounded-sm bg-primary px-5 text-primary-foreground hover:bg-primary/90 hover:no-underline active:scale-[0.99]"
         >
           {pending ? "Logging out…" : "Logout"}
         </Button>

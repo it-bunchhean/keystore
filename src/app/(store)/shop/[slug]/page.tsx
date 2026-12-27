@@ -28,7 +28,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const related = all.filter((item) => item.id !== product.id).slice(0, 3);
 
   return (
-    <div className="container pb-24 pt-12 sm:pt-20">
+    <div className="px-4 sm:px-[12%] pb-24 pt-12 sm:pt-20">
       <nav aria-label="Breadcrumb" className="mb-8 text-sm text-muted-foreground">
         <ol className="flex items-center gap-1.5">
           <li>
