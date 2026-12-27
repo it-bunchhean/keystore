@@ -31,8 +31,6 @@ export function SiteHeader({ user }: SiteHeaderProps) {
   const searchInputRef = useRef<HTMLInputElement>(null);
   const { itemCount, hydrated } = useCart();
 
-  // Open the existing auth dialog when middleware/layout redirects here with
-  // `?auth=login&next=/account/...`, then clean the query string.
   useEffect(() => {
     const auth = searchParams.get("auth");
     const next = searchParams.get("next");
@@ -112,7 +110,7 @@ export function SiteHeader({ user }: SiteHeaderProps) {
 
   return (
     <>
-      <div className="font-inter bg-neutral-950 px-3 py-2 text-center text-[10px] font-medium uppercase tracking-wide text-white sm:text-xs">
+      <div className="font-inter bg-neutral-950 px-3 py-2 text-center hover:underline text-[10px] font-medium uppercase tracking-wide text-white sm:text-xs">
         Thoughtfully built keyboards for everyday typing
       </div>
       <header
@@ -150,7 +148,7 @@ export function SiteHeader({ user }: SiteHeaderProps) {
         <Logo className="text-base sm:text-xl" />
 
         <div className="flex items-center justify-end gap-2">
-          <form role="search" onSubmit={submitSearch} className="mr-1 hidden h-9 items-center gap-2 bg-neutral-100 px-3 sm:flex">
+          <form role="search" onSubmit={submitSearch} className="mr-1 hidden h-9 items-center gap-2 bg-neutral-100 rounded-sm px-3 sm:flex">
             <Search className="size-4 shrink-0" aria-hidden="true" />
             <input aria-label="Search products" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search" className="w-28 bg-transparent text-[13px] outline-none placeholder:text-neutral-600" />
           </form>

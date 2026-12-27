@@ -35,7 +35,7 @@ export function Logo({ className, size = "sm", href = "/" }: LogoProps) {
           : `${siteConfig.name} home`
       }
       className={cn(
-        "inline-flex items-center gap-2 font-semibold uppercase tracking-[0.12em]",
+        "inline-flex items-center gap-2 font-bold uppercase tracking-[0.12em]",
         size === "sm" ? "text-[13px]" : "text-2xl",
         className,
       )}

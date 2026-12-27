@@ -61,11 +61,11 @@ export function Hero({ product, colorway }: HeroProps) {
             <KeyboardImage
               layout={product.layout}
               colorway={colorway}
-              src={product.images[0]}
-              title={`${product.name} in ${colorway.name}`}
+              src="/storefront/banner.png"
+              title="Holiday sale banner featuring mechanical keyboards"
               priority
-              sizes="(min-width: 1280px) 1232px, 100vw"
-              className="aspect-[16/10] rounded-sm sm:aspect-[16/9]"
+              sizes="(min-width: 1280px) 100%, 100vw"
+              className="aspect-[2/1] rounded-sm"
               interactive
             />
           </Link>
