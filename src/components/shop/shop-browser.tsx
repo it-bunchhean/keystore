@@ -1,12 +1,7 @@
 "use client";
 
-import {
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type KeyboardEvent,
-} from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { ProductGrid } from "@/components/product/product-grid";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
@@ -23,6 +18,42 @@ const sortOptions: { value: ProductSort; label: string }[] = [
 ];
 
 const PRICE_STEP = 5;
+const PRODUCTS_PER_PAGE = 12;
+const MAX_PAGE_BUTTONS = 5;
+
+type PageItem = number | "ellipsis-start" | "ellipsis-end";
+
+function getPageItems(currentPage: number, pageCount: number): PageItem[] {
+  if (pageCount <= MAX_PAGE_BUTTONS) {
+    return Array.from({ length: pageCount }, (_, index) => index + 1);
+  }
+
+  const start = Math.max(
+    1,
+    Math.min(
+      currentPage - Math.floor(MAX_PAGE_BUTTONS / 2),
+      pageCount - MAX_PAGE_BUTTONS + 1,
+    ),
+  );
+  const end = start + MAX_PAGE_BUTTONS - 1;
+  const pages: PageItem[] = [];
+
+  if (start > 1) {
+    pages.push(1);
+    if (start > 2) pages.push("ellipsis-start");
+  }
+
+  for (let pageNumber = start; pageNumber <= end; pageNumber += 1) {
+    pages.push(pageNumber);
+  }
+
+  if (end < pageCount) {
+    if (end < pageCount - 1) pages.push("ellipsis-end");
+    pages.push(pageCount);
+  }
+
+  return pages;
+}
 
 const currency = new Intl.NumberFormat("en-US", {
   style: "currency",
@@ -190,6 +221,7 @@ export function ShopBrowser({ products }: { products: Product[] }) {
   const [layout, setLayout] = useState<KeyboardLayout | null>(null);
   const [switchType, setSwitchType] = useState<SwitchType | null>(null);
   const [sort, setSort] = useState<ProductSort>("featured");
+  const [page, setPage] = useState(1);
   // null means "no price filter" (full range)
   const [priceRange, setPriceRange] = useState<[number, number] | null>(null);
   // Only affects small screens; the sidebar is always visible on large ones
@@ -244,27 +276,48 @@ export function ShopBrowser({ products }: { products: Product[] }) {
     };
   }, [products, layout, switchType, sort, priceRange, priceBounds]);
 
+  const pageCount = Math.max(1, Math.ceil(visible.length / PRODUCTS_PER_PAGE));
+  const currentPage = Math.min(page, pageCount);
+  const firstProduct = visible.length === 0
+    ? 0
+    : (currentPage - 1) * PRODUCTS_PER_PAGE + 1;
+  const lastProduct = Math.min(currentPage * PRODUCTS_PER_PAGE, visible.length);
+  const pageProducts = visible.slice(
+    (currentPage - 1) * PRODUCTS_PER_PAGE,
+    currentPage * PRODUCTS_PER_PAGE,
+  );
+
   const clearFilters = () => {
     setLayout(null);
     setSwitchType(null);
     setPriceRange(null);
+    setPage(1);
   };
 
   const activeFilters = [
     layout && {
       key: "layout",
       label: layout,
-      remove: () => setLayout(null),
+      remove: () => {
+        setLayout(null);
+        setPage(1);
+      },
     },
     switchType && {
       key: "switch",
       label: switchType,
-      remove: () => setSwitchType(null),
+      remove: () => {
+        setSwitchType(null);
+        setPage(1);
+      },
     },
     priceActive && {
       key: "price",
       label: `${currency.format(activePrice[0])} – ${currency.format(activePrice[1])}`,
-      remove: () => setPriceRange(null),
+      remove: () => {
+        setPriceRange(null);
+        setPage(1);
+      },
     },
   ].filter((filter) => !!filter);
 
@@ -305,7 +358,10 @@ export function ShopBrowser({ products }: { products: Product[] }) {
                 className="rounded-sm"
                 count={layoutCounts.get(option) ?? 0}
                 active={layout === option}
-                onClick={() => setLayout(layout === option ? null : option)}
+                onClick={() => {
+                  setLayout(layout === option ? null : option);
+                  setPage(1);
+                }}
               />
             ))}
           </div>
@@ -321,9 +377,10 @@ export function ShopBrowser({ products }: { products: Product[] }) {
                 className="rounded-sm"
                 count={switchCounts.get(option) ?? 0}
                 active={switchType === option}
-                onClick={() =>
-                  setSwitchType(switchType === option ? null : option)
-                }
+                onClick={() => {
+                  setSwitchType(switchType === option ? null : option);
+                  setPage(1);
+                }}
               />
             ))}
           </div>
@@ -342,7 +399,10 @@ export function ShopBrowser({ products }: { products: Product[] }) {
               step={PRICE_STEP}
               value={activePrice}
               minStepsBetweenThumbs={1}
-              onValueChange={(next) => setPriceRange([next[0], next[1]])}
+              onValueChange={(next) => {
+                setPriceRange([next[0], next[1]]);
+                setPage(1);
+              }}
               aria-label="Price range"
               className="py-2"
             />
@@ -352,7 +412,7 @@ export function ShopBrowser({ products }: { products: Product[] }) {
 
       <section aria-label="Results" className="mt-6 min-w-0 lg:mt-0">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
-          <p className="text-sm" role="status" aria-live="polite">
+          <p className="text-sm">
             <span className="text-2xl font-semibold tabular-nums">
               {visible.length}
             </span>{" "}
@@ -360,7 +420,13 @@ export function ShopBrowser({ products }: { products: Product[] }) {
               {visible.length === 1 ? "keyboard" : "keyboards"}
             </span>
           </p>
-          <SortDropdown value={sort} onChange={setSort} />
+          <SortDropdown
+            value={sort}
+            onChange={(nextSort) => {
+              setSort(nextSort);
+              setPage(1);
+            }}
+          />
         </div>
 
         {activeFilters.length > 0 && (
@@ -387,7 +453,76 @@ export function ShopBrowser({ products }: { products: Product[] }) {
 
         <div className="mt-6">
           {visible.length > 0 ? (
-            <ProductGrid products={visible} />
+            <>
+              <p
+                className="mb-5 text-xs text-muted-foreground"
+                role="status"
+                aria-live="polite"
+              >
+                Showing {firstProduct}–{lastProduct} of {visible.length}{" "}
+                {visible.length === 1 ? "keyboard" : "keyboards"}
+              </p>
+              <ProductGrid products={pageProducts} />
+              {pageCount > 1 && (
+                <nav
+                  aria-label="Product pages"
+                  className="mt-10 flex flex-col items-center justify-between gap-4 sm:flex-row"
+                >
+                  <p className="text-sm text-muted-foreground">
+                    Page {currentPage} of {pageCount}
+                  </p>
+                  <div className="flex items-center gap-1">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="icon"
+                      aria-label="Previous page"
+                      disabled={currentPage === 1}
+                      onClick={() => setPage(currentPage - 1)}
+                    >
+                      <ChevronLeft aria-hidden="true" />
+                    </Button>
+                    {getPageItems(currentPage, pageCount).map((pageItem) =>
+                      typeof pageItem === "number" ? (
+                        <Button
+                          key={pageItem}
+                          type="button"
+                          variant={
+                            pageItem === currentPage ? "solid" : "outline"
+                          }
+                          size="icon"
+                          aria-label={`Page ${pageItem}`}
+                          aria-current={
+                            pageItem === currentPage ? "page" : undefined
+                          }
+                          onClick={() => setPage(pageItem)}
+                        >
+                          {pageItem}
+                        </Button>
+                      ) : (
+                        <span
+                          key={pageItem}
+                          aria-hidden="true"
+                          className="flex size-10 items-center justify-center text-sm text-muted-foreground"
+                        >
+                          …
+                        </span>
+                      ),
+                    )}
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="icon"
+                      aria-label="Next page"
+                      disabled={currentPage === pageCount}
+                      onClick={() => setPage(currentPage + 1)}
+                    >
+                      <ChevronRight aria-hidden="true" />
+                    </Button>
+                  </div>
+                </nav>
+              )}
+            </>
           ) : (
             <div className="border border-dashed border-border px-6 py-20 text-center">
               <p className="font-medium">No keyboards match these filters.</p>
