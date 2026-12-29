@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
-import { siteConfig, footerColumns, legalLinks, socialLinks } from "@/data/site-content";
+import { siteConfig, footerColumns, legalLinks } from "@/data/site-content";
 
-const linkClass = "text-xs text-neutral-600 underline-offset-4 transition-colors hover:text-neutral-950 hover:underline focus-visible:outline-none focus-visible:text-neutral-950 focus-visible:underline sm:text-sm";
+const linkClass =
+  "group inline-flex min-h-9 items-center text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:outline-none focus-visible:text-foreground focus-visible:underline";
 
 export function SiteFooter() {
   const shopColumn = footerColumns.find((column) => column.title === "Shop");
@@ -10,31 +12,57 @@ export function SiteFooter() {
   const companyColumn = footerColumns.find((column) => column.title === "Company");
 
   return (
-    <footer className="font-inter mt-14 bg-white text-neutral-950 sm:mt-20" aria-labelledby="footer-heading">
+    <footer
+      className="mt-16 bg-background font-sans text-foreground sm:mt-24"
+      aria-labelledby="footer-heading"
+    >
       <h2 id="footer-heading" className="sr-only">Footer</h2>
-      <div className="mx-auto max-w-[1600px] px-4 py-10 sm:px-[4%] sm:py-14">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-3 lg:grid-cols-6 lg:gap-8">
-          <div className="col-span-2 sm:col-span-3 lg:col-span-1">
-            <Logo size="lg" className="text-xl" />
+
+      <div className="mx-auto max-w-[1600px] px-4 py-12 sm:px-[4%] sm:py-16 lg:py-20">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[minmax(240px,1.7fr)_repeat(3,minmax(150px,1fr))] lg:gap-10">
+          <div className="sm:col-span-2 lg:col-span-1">
+            <Logo
+              size="lg"
+              className="text-xl text-foreground"
+            />
+            <p className="mt-5 max-w-xs text-[14px] leading-relaxed text-muted-foreground">
+              {siteConfig.tagline}
+            </p>
+            <div className="mt-8">
+              <h3 className="mb-3 text-[14px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                Payment methods
+              </h3>
+              <p className="text-sm text-foreground">Visa · Mastercard · PayPal · Apple Pay</p>
+            </div>
           </div>
-          {shopColumn && <FooterColumn title="Shop" links={shopColumn.links} />}
-          <div>
-            <h3 className="mb-4 text-xs font-bold uppercase tracking-wider">Follow Us</h3>
-            <ul className="space-y-3">{socialLinks.map(({ label, href }) => <li key={label}><a href={href} target="_blank" rel="noopener noreferrer" className={linkClass}>{label}</a></li>)}</ul>
-          </div>
-          <div className="space-y-7">
-            {supportColumn && <FooterColumn title="Customer Service" links={supportColumn.links} />}
-          </div>
-          <div>
-            <h3 className="mb-4 text-xs font-bold uppercase tracking-wider">We Accept</h3>
-            <p className={linkClass}>Payment methods are shown at checkout.</p>
-          </div>
+
+          {shopColumn && (
+            <FooterColumn title="Shop" links={shopColumn.links} />
+          )}
+          {supportColumn && (
+            <FooterColumn title="Customer care" links={supportColumn.links} />
+          )}
+          {companyColumn && (
+            <FooterColumn title="Company" links={companyColumn.links} />
+          )}
         </div>
       </div>
-      <div className="border-t border-neutral-200">
-        <div className="mx-auto flex max-w-[1600px] flex-col items-center justify-between gap-4 px-4 py-5 text-[11px] text-neutral-500 sm:px-[4%] md:flex-row">
+
+      <div className="border-t border-border">
+        <div className="mx-auto flex max-w-[1600px] flex-col gap-5 px-4 py-6 text-[14px] text-muted-foreground sm:px-[4%] md:flex-row md:items-center md:justify-between">
           <p>© {siteConfig.year} {siteConfig.name}. All rights reserved.</p>
-          <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">{legalLinks.map((item) => <li key={item.label}><Link href={item.href} className="underline-offset-4 hover:text-neutral-950 hover:underline">{item.label}</Link></li>)}</ul>
+          <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {legalLinks.map((item) => (
+              <li key={item.label}>
+                <Link
+                  href={item.href}
+                  className="inline-flex min-h-9 items-center underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:text-foreground focus-visible:underline"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>
@@ -42,5 +70,20 @@ export function SiteFooter() {
 }
 
 function FooterColumn({ title, links }: { title: string; links: readonly { label: string; href: string }[] }) {
-  return <div><h3 className="mb-4 text-xs font-bold uppercase tracking-wider">{title}</h3><ul className="space-y-3">{links.map((item) => <li key={item.label}><Link href={item.href} className={linkClass}>{item.label}</Link></li>)}</ul></div>;
+  return (
+    <nav aria-label={title}>
+      <h3 className="mb-4 text-[14px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+        {title}
+      </h3>
+      <ul className="space-y-1">
+        {links.map((item) => (
+          <li key={item.label}>
+            <Link href={item.href} className={linkClass}>
+              <span>{item.label}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
 }

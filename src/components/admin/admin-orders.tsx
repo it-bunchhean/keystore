@@ -136,7 +136,7 @@ export function AdminOrders() {
           {actionError && (
             <p
               role="alert"
-              className="border border-red-600/30 bg-red-600/5 px-3 py-2 text-sm text-red-600 dark:text-red-400"
+              className="border border-red-600/30 bg-red-600/5 px-3 py-2 text-sm text-red-600 dark:text-red-400 rounded-sm"
             >
               {actionError}
             </p>
@@ -147,14 +147,14 @@ export function AdminOrders() {
           </p>
 
           {filtered.length === 0 ? (
-            <div className="border border-border">
+            <div className="border border-border rounded-sm">
               <AdminEmptyState
                 title="No matching orders"
                 description="Try a different status or clear the search to see every order."
               />
             </div>
           ) : (
-            <div className="overflow-x-auto border border-border">
+            <div className="overflow-x-auto border border-border rounded-sm">
               <table className="w-full min-w-[56rem] border-collapse text-sm">
                 <caption className="sr-only">Storefront orders</caption>
                 <thead className="border-b border-border bg-surface/50">
@@ -223,7 +223,7 @@ export function AdminOrders() {
                                 type="button"
                                 variant="outline"
                                 size="sm"
-                                className="rounded-none"
+                                className="rounded-sm"
                                 disabled={updating}
                                 onClick={() =>
                                   void updateStatus(order, nextAction.status)

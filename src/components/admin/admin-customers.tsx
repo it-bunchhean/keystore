@@ -120,14 +120,14 @@ export function AdminCustomers() {
           </div>
 
           {filtered.length === 0 ? (
-            <div className="border border-border">
+            <div className="border border-border rounded-sm">
               <AdminEmptyState
                 title="No matching customers"
                 description="Try a different name, email, or location."
               />
             </div>
           ) : (
-            <div className="overflow-x-auto border border-border">
+            <div className="overflow-x-auto border border-border rounded-sm">
               <table className="w-full min-w-[46rem] border-collapse text-sm">
                 <caption className="sr-only">Store customers</caption>
                 <thead className="border-b border-border bg-surface/50">

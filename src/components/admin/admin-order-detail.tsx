@@ -90,7 +90,7 @@ export function AdminOrderDetail({ orderId }: { orderId: string }) {
     return (
       <div className="space-y-6">
         <BackToOrders />
-        <div className="border border-border">
+        <div className="border border-border rounded-sm">
           <AdminEmptyState
             title="Order not found"
             description={`We couldn't find an order with the number ${orderId}.`}
@@ -139,7 +139,7 @@ export function AdminOrderDetail({ orderId }: { orderId: string }) {
       {actionError && (
         <p
           role="alert"
-          className="border border-red-600/30 bg-red-600/5 px-3 py-2 text-sm text-red-600 dark:text-red-400"
+          className="border border-red-600/30 bg-red-600/5 px-3 py-2 text-sm text-red-600 dark:text-red-400 rounded-sm"
         >
           {actionError}
         </p>
@@ -147,7 +147,7 @@ export function AdminOrderDetail({ orderId }: { orderId: string }) {
 
       <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
         <div className="space-y-6">
-          <section aria-labelledby="order-items-heading" className="border border-border">
+          <section aria-labelledby="order-items-heading" className="border border-border rounded-sm">
             <div className="border-b border-border p-5 sm:p-6">
               <h2 id="order-items-heading" className="text-sm font-medium">
                 Items
@@ -208,7 +208,7 @@ export function AdminOrderDetail({ orderId }: { orderId: string }) {
           {order.note && (
             <section
               aria-labelledby="order-note-heading"
-              className="border border-border bg-surface/40 p-5 sm:p-6"
+              className="border border-border bg-surface/40 p-5 sm:p-6 rounded-sm"
             >
               <h2 id="order-note-heading" className="text-sm font-medium">
                 Customer note
@@ -223,7 +223,7 @@ export function AdminOrderDetail({ orderId }: { orderId: string }) {
         <div className="space-y-6">
           <section
             aria-labelledby="order-actions-heading"
-            className="border border-border p-5 sm:p-6"
+            className="border border-border p-5 sm:p-6 rounded-sm"
           >
             <h2 id="order-actions-heading" className="text-sm font-medium">
               Fulfilment
@@ -243,7 +243,7 @@ export function AdminOrderDetail({ orderId }: { orderId: string }) {
                     key={action.status}
                     type="button"
                     variant={action.destructive ? "outline" : "solid"}
-                    className="w-full justify-start rounded-none"
+                    className="w-full justify-start rounded-sm"
                     onClick={() => {
                       if (action.destructive) {
                         setConfirming(action);
@@ -268,7 +268,7 @@ export function AdminOrderDetail({ orderId }: { orderId: string }) {
               <div
                 role="group"
                 aria-label="Confirm status change"
-                className="mt-4 border border-border bg-surface/50 p-3"
+                className="mt-4 border border-border bg-surface/50 p-3 rounded-sm"
               >
                 <p className="text-sm font-medium">{confirming.label}?</p>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
@@ -280,7 +280,7 @@ export function AdminOrderDetail({ orderId }: { orderId: string }) {
                     type="button"
                     size="sm"
                     variant="solid"
-                    className="flex-1 rounded-none"
+                    className="flex-1 rounded-sm"
                     disabled={updating !== null}
                     autoFocus
                     onClick={() => {
@@ -295,7 +295,7 @@ export function AdminOrderDetail({ orderId }: { orderId: string }) {
                     type="button"
                     size="sm"
                     variant="outline"
-                    className="flex-1 rounded-none"
+                    className="flex-1 rounded-sm"
                     disabled={updating !== null}
                     onClick={() => setConfirming(null)}
                   >
@@ -313,7 +313,7 @@ export function AdminOrderDetail({ orderId }: { orderId: string }) {
 
           <section
             aria-labelledby="order-customer-heading"
-            className="border border-border p-5 sm:p-6"
+            className="border border-border p-5 sm:p-6 rounded-sm"
           >
             <h2 id="order-customer-heading" className="text-sm font-medium">
               Customer
@@ -329,7 +329,7 @@ export function AdminOrderDetail({ orderId }: { orderId: string }) {
 
           <section
             aria-labelledby="order-shipping-heading"
-            className="border border-border p-5 sm:p-6"
+            className="border border-border p-5 sm:p-6 rounded-sm"
           >
             <h2 id="order-shipping-heading" className="text-sm font-medium">
               Shipping address
@@ -346,7 +346,7 @@ export function AdminOrderDetail({ orderId }: { orderId: string }) {
 
           <section
             aria-labelledby="order-payment-heading"
-            className="border border-border p-5 sm:p-6"
+            className="border border-border p-5 sm:p-6 rounded-sm"
           >
             <h2 id="order-payment-heading" className="text-sm font-medium">
               Payment

@@ -221,7 +221,7 @@ export function AdminProducts() {
             type="button"
             variant="solid"
             size="sm"
-            className="rounded-none"
+            className="rounded-sm"
             onClick={openCreate}
             disabled={products === null || categories === null}
           >
@@ -429,7 +429,7 @@ export function AdminProducts() {
                                 type="button"
                                 variant="outline"
                                 size="sm"
-                                className="rounded-none border-red-600/40 text-red-600 hover:border-red-600 dark:text-red-400"
+                                className="rounded-sm border-red-600/40 text-red-600 hover:border-red-600 dark:text-red-400"
                                 onClick={() => void deleteProduct(product)}
                                 disabled={deleting}
                                 aria-label={`Confirm deleting ${product.name}`}
@@ -446,7 +446,7 @@ export function AdminProducts() {
                                 type="button"
                                 variant="outline"
                                 size="sm"
-                                className="rounded-none"
+                                className="rounded-sm"
                                 onClick={() => setConfirmDeleteId(null)}
                                 disabled={deleting}
                               >
@@ -459,7 +459,7 @@ export function AdminProducts() {
                                 type="button"
                                 variant="outline"
                                 size="sm"
-                                className="rounded-none"
+                                className="rounded-sm"
                                 onClick={() => openEdit(product)}
                                 aria-label={`Edit ${product.name}`}
                               >
@@ -469,7 +469,7 @@ export function AdminProducts() {
                                 type="button"
                                 variant="outline"
                                 size="sm"
-                                className="rounded-none"
+                                className="rounded-sm"
                                 onClick={() => {
                                   setConfirmDeleteId(product.id);
                                   setActionError(null);

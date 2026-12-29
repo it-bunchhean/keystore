@@ -40,7 +40,7 @@ export function AdminStatCard({
   hint?: string;
 }) {
   return (
-    <div className="border border-border p-5">
+    <div className="border border-border p-5 rounded-sm">
       <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
         {label}
       </p>
@@ -59,10 +59,10 @@ export function AdminLoading({ label = "Loading" }: { label?: string }) {
       <div className="h-9 w-48 animate-pulse bg-surface" />
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {[0, 1, 2, 3].map((key) => (
-          <div key={key} className="h-32 animate-pulse border border-border bg-surface" />
+          <div key={key} className="h-32 animate-pulse border border-border bg-surface rounded-sm" />
         ))}
       </div>
-      <div className="h-72 animate-pulse border border-border bg-surface" />
+      <div className="h-72 animate-pulse border border-border bg-surface rounded-sm" />
     </div>
   );
 }
@@ -77,7 +77,7 @@ export function AdminErrorState({
   return (
     <div
       role="alert"
-      className="border border-red-600/30 bg-red-600/5 p-6 text-sm"
+      className="border border-red-600/30 bg-red-600/5 p-6 text-sm rounded-sm"
     >
       <p className="font-medium text-red-600 dark:text-red-400">
         We couldn&apos;t load this view
@@ -88,7 +88,7 @@ export function AdminErrorState({
           type="button"
           variant="outline"
           size="sm"
-          className="mt-4 rounded-none"
+          className="mt-4 rounded-sm"
           onClick={onRetry}
         >
           Try again
@@ -141,7 +141,7 @@ export function AdminSearch({
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
-        className="h-10 rounded-none pl-9"
+        className="h-10 rounded-sm pl-9"
       />
     </div>
   );
@@ -169,7 +169,7 @@ export function AdminFilterChips<T extends string>({
             aria-pressed={active}
             onClick={() => onChange(option.value)}
             className={cn(
-              "border px-3 py-1.5 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:text-sm",
+              "border rounded-sm px-3 py-1.5 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:text-sm",
               active
                 ? "border-foreground bg-foreground text-background"
                 : "border-border text-muted-foreground hover:border-foreground/60 hover:text-foreground",

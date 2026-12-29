@@ -40,7 +40,7 @@ function RevenueChart({ points }: { points: AdminRevenuePoint[] }) {
   return (
     <section
       aria-labelledby="revenue-heading"
-      className="border border-border p-5 sm:p-6"
+      className="border border-border p-5 sm:p-6 rounded-sm"
     >
       <div className="flex items-start justify-between gap-4">
         <div>
@@ -109,7 +109,7 @@ function LowStockPanel({ data }: { data: AdminOverviewData }) {
   return (
     <section
       aria-labelledby="low-stock-heading"
-      className="border border-border p-5 sm:p-6"
+      className="border border-border p-5 sm:p-6 rounded-sm"
     >
       <div className="flex items-start justify-between gap-4">
         <div>
@@ -158,7 +158,7 @@ function LowStockPanel({ data }: { data: AdminOverviewData }) {
 
 function RecentOrdersPanel({ data }: { data: AdminOverviewData }) {
   return (
-    <section aria-labelledby="recent-orders-heading" className="border border-border">
+    <section aria-labelledby="recent-orders-heading" className="border border-border rounded-sm">
       <div className="flex items-start justify-between gap-4 border-b border-border p-5 sm:p-6">
         <div>
           <h2 id="recent-orders-heading" className="text-sm font-medium">
@@ -236,7 +236,7 @@ function TopProductsPanel({ data }: { data: AdminOverviewData }) {
   return (
     <section
       aria-labelledby="top-products-heading"
-      className="border border-border p-5 sm:p-6"
+      className="border border-border p-5 sm:p-6 rounded-sm"
     >
       <div className="flex items-start justify-between gap-4">
         <div>
@@ -296,7 +296,7 @@ function OverviewContent({ data }: { data: AdminOverviewData }) {
             <Link
               key={kpi.id}
               href={kpi.href}
-              className="group border border-border bg-background p-5 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              className="group border border-border bg-background p-5 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm"
             >
               <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
                 {kpi.label}
@@ -376,7 +376,7 @@ export function AdminOverview() {
         title="Overview"
         description="A quiet view of how the store is performing, with the orders and products that need you next."
         actions={
-          <Button asChild variant="solid" size="sm" className="rounded-none">
+          <Button asChild variant="solid" size="sm" className="rounded-sm">
             <Link href="/admin/orders">
               Process orders
               <ArrowUpRight aria-hidden="true" />

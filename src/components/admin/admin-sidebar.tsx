@@ -70,7 +70,7 @@ function SidebarContent({
         Store administration
       </p>
 
-      <nav aria-label="Admin" className="mt-3 flex-1 overflow-y-auto px-3 pb-4">
+      <nav aria-label="Admin" className="mt-3 flex-1 overflow-y-auto rounded-sm px-3 pb-4">
         <ul className="space-y-1">
           {navigation.map((item) => {
             const active = item.exact
@@ -86,8 +86,8 @@ function SidebarContent({
                   className={cn(
                     "relative flex items-center gap-3 px-3 py-2.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                     active
-                      ? "bg-surface text-foreground"
-                      : "text-muted-foreground hover:bg-surface hover:text-foreground",
+                      ? "bg-surface text-foreground rounded-sm"
+                      : "text-muted-foreground hover:bg-surface rounded-sm hover:text-foreground",
                   )}
                 >
                   {active && (
@@ -120,7 +120,7 @@ function SidebarContent({
         </Link>
 
         <div className="mt-2 flex items-center gap-3 border-t border-border px-2 pt-4">
-          <span className="flex size-9 shrink-0 items-center justify-center bg-foreground text-xs font-medium text-background">
+          <span className="flex size-9 shrink-0 items-center justify-center bg-foreground rounded-sm text-base font-medium text-background">
             {getInitials(user?.name ?? "Admin")}
           </span>
           <div className="min-w-0 flex-1">
@@ -135,7 +135,7 @@ function SidebarContent({
           type="button"
           variant="outline"
           size="sm"
-          className="mt-3 w-full justify-start rounded-none"
+          className="mt-3 w-full justify-start rounded-sm"
           onClick={handleSignOut}
         >
           <LogOut aria-hidden="true" />

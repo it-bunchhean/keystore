@@ -39,14 +39,17 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
   if (!user) {
     return (
-      <main id="main">
+      <main
+        id="main"
+        className="[&_input]:rounded-sm [&_select]:rounded-sm [&_textarea]:rounded-sm"
+      >
         <AdminLogin />
       </main>
     );
   }
 
   return (
-    <div className="min-h-screen bg-background lg:flex">
+    <div className="min-h-screen bg-background lg:flex [&_input]:rounded-sm [&_select]:rounded-sm [&_textarea]:rounded-sm">
       <AdminSidebar
         open={navigationOpen}
         onClose={() => setNavigationOpen(false)}

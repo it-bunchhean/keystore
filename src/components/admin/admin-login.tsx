@@ -105,7 +105,7 @@ export function AdminLogin() {
       <div className="flex flex-1 items-center justify-center px-5 py-14 sm:px-8">
         <section
           aria-labelledby="admin-login-heading"
-          className="w-full max-w-md border border-border bg-background p-7 shadow-soft sm:p-9"
+          className="w-full max-w-md border border-border bg-background p-7 shadow-soft sm:p-9 rounded-sm"
         >
           <p className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
             <LockKeyhole className="size-3.5" aria-hidden="true" />
@@ -135,7 +135,7 @@ export function AdminLogin() {
                 name="email"
                 type="email"
                 inputMode="email"
-                className="rounded-none"
+                className="rounded-sm"
                 autoComplete="username"
                 autoCapitalize="none"
                 spellCheck={false}
@@ -168,7 +168,7 @@ export function AdminLogin() {
                   autoComplete="current-password"
                   required
                   disabled={submitting}
-                  className="rounded-none pr-11"
+                  className="rounded-sm pr-11"
                   value={values.password}
                   onChange={update("password")}
                   aria-invalid={errors.password ? true : undefined}
@@ -181,7 +181,7 @@ export function AdminLogin() {
                   onClick={() => setShowPassword((value) => !value)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
                   aria-pressed={showPassword}
-                  className="absolute right-1 top-1/2 flex size-9 -translate-y-1/2 items-center justify-center text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="absolute right-1 top-1/2 flex size-9 -translate-y-1/2 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {showPassword ? (
                     <EyeOff className="size-4" aria-hidden="true" />
@@ -204,7 +204,7 @@ export function AdminLogin() {
             {formError && (
               <p
                 role="alert"
-                className="border border-red-600/30 bg-red-600/5 px-3 py-2 text-sm text-red-600 dark:text-red-400"
+                className="border border-red-600/30 bg-red-600/5 px-3 py-2 text-sm text-red-600 dark:text-red-400 rounded-sm"
               >
                 {formError}
               </p>
@@ -214,7 +214,7 @@ export function AdminLogin() {
               type="submit"
               variant="solid"
               size="lg"
-              className="w-full rounded-none"
+              className="w-full rounded-sm"
               disabled={submitting}
             >
               {submitting && <Loader2 className="animate-spin" aria-hidden="true" />}
@@ -223,7 +223,7 @@ export function AdminLogin() {
           </form>
 
           {env.useMocks && (
-            <div className="mt-6 border border-dashed border-border bg-surface/50 p-4">
+            <div className="mt-6 border border-dashed border-border bg-surface/50 p-4 rounded-sm">
               <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
                 Demo administrator
               </p>
@@ -241,7 +241,7 @@ export function AdminLogin() {
                 type="button"
                 variant="outline"
                 size="sm"
-                className="mt-4 w-full rounded-none"
+                className="mt-4 w-full rounded-sm"
                 onClick={() => {
                   setValues({
                     email: ADMIN_DEMO_EMAIL,

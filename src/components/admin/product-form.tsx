@@ -163,7 +163,7 @@ function CategoryQuickForm({ onCreated, onCancel }: CategoryQuickFormProps) {
       onSubmit={submit}
       noValidate
       aria-busy={submitting}
-      className="mt-3 space-y-4 border border-dashed border-border bg-background p-4"
+      className="mt-3 space-y-4 border border-dashed border-border bg-background p-4 rounded-sm"
     >
       <p className="text-sm font-medium">New category</p>
       <div className="grid gap-4 sm:grid-cols-2">
@@ -171,7 +171,7 @@ function CategoryQuickForm({ onCreated, onCancel }: CategoryQuickFormProps) {
           <Label htmlFor={id("name")}>Name</Label>
           <Input
             id={id("name")}
-            className="mt-2 rounded-none"
+            className="mt-2 rounded-sm"
             value={name}
             onChange={(event) => updateName(event.target.value)}
             disabled={submitting}
@@ -192,7 +192,7 @@ function CategoryQuickForm({ onCreated, onCancel }: CategoryQuickFormProps) {
           <Label htmlFor={id("slug")}>Slug</Label>
           <Input
             id={id("slug")}
-            className="mt-2 rounded-none"
+            className="mt-2 rounded-sm"
             value={slug}
             onChange={(event) => {
               setSlugTouched(true);
@@ -220,7 +220,7 @@ function CategoryQuickForm({ onCreated, onCancel }: CategoryQuickFormProps) {
         <Label htmlFor={id("description")}>Description (optional)</Label>
         <Input
           id={id("description")}
-          className="mt-2 rounded-none"
+          className="mt-2 rounded-sm"
           value={description}
           onChange={(event) => {
             setDescription(event.target.value);
@@ -242,7 +242,7 @@ function CategoryQuickForm({ onCreated, onCancel }: CategoryQuickFormProps) {
       {formError && (
         <p
           role="alert"
-          className="border border-red-600/30 bg-red-600/5 px-3 py-2 text-xs text-red-600 dark:text-red-400"
+          className="border border-red-600/30 bg-red-600/5 px-3 py-2 text-xs text-red-600 dark:text-red-400 rounded-sm"
         >
           {formError}
         </p>
@@ -252,7 +252,7 @@ function CategoryQuickForm({ onCreated, onCancel }: CategoryQuickFormProps) {
           type="submit"
           variant="solid"
           size="sm"
-          className="rounded-none"
+          className="rounded-sm"
           disabled={submitting}
         >
           {submitting && <Loader2 className="animate-spin" aria-hidden="true" />}
@@ -262,7 +262,7 @@ function CategoryQuickForm({ onCreated, onCancel }: CategoryQuickFormProps) {
           type="button"
           variant="outline"
           size="sm"
-          className="rounded-none"
+          className="rounded-sm"
           onClick={onCancel}
           disabled={submitting}
         >
@@ -372,7 +372,7 @@ export function ProductForm({
   return (
     <section
       aria-labelledby="product-form-heading"
-      className="border border-border bg-surface/30 p-5 sm:p-6"
+      className="border border-border bg-surface/30 p-5 sm:p-6 rounded-sm"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="product-form-heading" className="text-xl font-medium">
@@ -400,7 +400,7 @@ export function ProductForm({
           >
             <Input
               id={fieldId("name")}
-              className="rounded-none"
+              className="rounded-sm"
               value={values.name}
               onChange={(event) => setField("name", event.target.value)}
               disabled={submitting}
@@ -418,7 +418,7 @@ export function ProductForm({
           >
             <Input
               id={fieldId("slug")}
-              className="rounded-none"
+              className="rounded-sm"
               value={values.slug}
               onChange={(event) => setField("slug", event.target.value)}
               disabled={submitting}
@@ -431,7 +431,7 @@ export function ProductForm({
           <Field id={fieldId("brand")} label="Brand" error={errors.brand}>
             <Input
               id={fieldId("brand")}
-              className="rounded-none"
+              className="rounded-sm"
               value={values.brand}
               onChange={(event) => setField("brand", event.target.value)}
               disabled={submitting}
@@ -447,7 +447,7 @@ export function ProductForm({
           >
             <Input
               id={fieldId("tagline")}
-              className="rounded-none"
+              className="rounded-sm"
               value={values.tagline}
               onChange={(event) => setField("tagline", event.target.value)}
               disabled={submitting}
@@ -467,7 +467,7 @@ export function ProductForm({
               inputMode="decimal"
               min={0.01}
               step={0.01}
-              className="rounded-none"
+              className="rounded-sm"
               value={values.price}
               onChange={(event) => setField("price", event.target.value)}
               disabled={submitting}
@@ -483,7 +483,7 @@ export function ProductForm({
           >
             <Input
               id={fieldId("currency")}
-              className="rounded-none"
+              className="rounded-sm"
               value={values.currency}
               onChange={(event) =>
                 setField("currency", event.target.value.toUpperCase())
@@ -501,7 +501,7 @@ export function ProductForm({
           >
             <Select
               id={fieldId("layout")}
-              className="rounded-none"
+              className="rounded-sm"
               value={values.layout}
               onChange={(event) => setField("layout", event.target.value)}
               disabled={submitting}
@@ -523,7 +523,7 @@ export function ProductForm({
           >
             <Select
               id={fieldId("switchType")}
-              className="rounded-none"
+              className="rounded-sm"
               value={values.switchType}
               onChange={(event) => setField("switchType", event.target.value)}
               disabled={submitting}
@@ -553,7 +553,7 @@ export function ProductForm({
             <div className="flex flex-wrap items-center gap-2">
               <Select
                 id={fieldId("categoryId")}
-                className="rounded-none sm:max-w-sm"
+                className="rounded-sm sm:max-w-sm"
                 value={values.categoryId}
                 onChange={(event) =>
                   setField("categoryId", event.target.value)
@@ -578,7 +578,7 @@ export function ProductForm({
                 type="button"
                 variant="outline"
                 size="sm"
-                className="rounded-none"
+                className="rounded-sm"
                 onClick={() => setCategoryFormOpen((open) => !open)}
                 disabled={submitting}
                 aria-expanded={categoryFormOpen}
@@ -596,7 +596,7 @@ export function ProductForm({
           >
             <Select
               id={fieldId("status")}
-              className="rounded-none"
+              className="rounded-sm"
               value={values.status}
               onChange={(event) =>
                 setField(
@@ -618,7 +618,7 @@ export function ProductForm({
           <Field id={fieldId("badge")} label="Badge" error={errors.badge}>
             <Select
               id={fieldId("badge")}
-              className="rounded-none"
+              className="rounded-sm"
               value={values.badge}
               onChange={(event) => setField("badge", event.target.value)}
               disabled={submitting}
@@ -657,7 +657,7 @@ export function ProductForm({
           >
             <Textarea
               id={fieldId("description")}
-              className="rounded-none"
+              className="rounded-sm"
               rows={4}
               value={values.description}
               onChange={(event) => setField("description", event.target.value)}
@@ -674,7 +674,7 @@ export function ProductForm({
           >
             <Textarea
               id={fieldId("highlights")}
-              className="rounded-none"
+              className="rounded-sm"
               rows={4}
               value={values.highlights}
               onChange={(event) => setField("highlights", event.target.value)}
@@ -691,7 +691,7 @@ export function ProductForm({
           >
             <Textarea
               id={fieldId("specs")}
-              className="rounded-none"
+              className="rounded-sm"
               rows={4}
               value={values.specs}
               onChange={(event) => setField("specs", event.target.value)}
@@ -709,7 +709,7 @@ export function ProductForm({
           >
             <Textarea
               id={fieldId("images")}
-              className="rounded-none"
+              className="rounded-sm"
               rows={3}
               value={values.images}
               onChange={(event) => setField("images", event.target.value)}
@@ -723,7 +723,7 @@ export function ProductForm({
         {formError && (
           <p
             role="alert"
-            className="border border-red-600/30 bg-red-600/5 px-4 py-3 text-sm text-red-600 dark:text-red-400"
+            className="border border-red-600/30 bg-red-600/5 px-4 py-3 text-sm text-red-600 dark:text-red-400 rounded-sm"
           >
             {formError}
           </p>
@@ -733,7 +733,7 @@ export function ProductForm({
           <Button
             type="submit"
             variant="solid"
-            className="rounded-none"
+            className="rounded-sm"
             disabled={submitting}
           >
             {submitting && (
@@ -748,7 +748,7 @@ export function ProductForm({
           <Button
             type="button"
             variant="outline"
-            className="rounded-none"
+            className="rounded-sm"
             onClick={onCancel}
             disabled={submitting}
           >

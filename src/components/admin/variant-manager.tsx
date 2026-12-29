@@ -192,7 +192,7 @@ function VariantEditorForm({
       onSubmit={submit}
       noValidate
       aria-busy={submitting}
-      className="mt-4 space-y-5 border border-dashed border-border bg-background p-4 sm:p-5"
+      className="mt-4 space-y-5 border border-dashed border-border bg-background p-4 sm:p-5 rounded-sm"
     >
       <p className="text-sm font-medium">
         {variant ? `Edit variant ${variant.sku}` : "New variant"}
@@ -202,7 +202,7 @@ function VariantEditorForm({
           <Label htmlFor={fieldId("sku")}>SKU</Label>
           <Input
             id={fieldId("sku")}
-            className="mt-2 rounded-none"
+            className="mt-2 rounded-sm"
             value={values.sku}
             onChange={(event) => setField("sku", event.target.value)}
             disabled={submitting}
@@ -224,7 +224,7 @@ function VariantEditorForm({
           <Label htmlFor={fieldId("name")}>Name</Label>
           <Input
             id={fieldId("name")}
-            className="mt-2 rounded-none"
+            className="mt-2 rounded-sm"
             value={values.name}
             onChange={(event) => setField("name", event.target.value)}
             disabled={submitting}
@@ -247,7 +247,7 @@ function VariantEditorForm({
           <Label htmlFor={fieldId("color")}>Color (optional)</Label>
           <Input
             id={fieldId("color")}
-            className="mt-2 rounded-none"
+            className="mt-2 rounded-sm"
             value={values.color}
             onChange={(event) => setField("color", event.target.value)}
             disabled={submitting}
@@ -280,7 +280,7 @@ function VariantEditorForm({
             inputMode="decimal"
             min={0.01}
             step={0.01}
-            className="mt-2 rounded-none"
+            className="mt-2 rounded-sm"
             value={values.price}
             onChange={(event) => setField("price", event.target.value)}
             disabled={submitting}
@@ -301,7 +301,7 @@ function VariantEditorForm({
           <Label htmlFor={fieldId("currency")}>Currency</Label>
           <Input
             id={fieldId("currency")}
-            className="mt-2 rounded-none"
+            className="mt-2 rounded-sm"
             value={values.currency}
             onChange={(event) =>
               setField("currency", event.target.value.toUpperCase())
@@ -329,7 +329,7 @@ function VariantEditorForm({
             inputMode="numeric"
             min={0}
             step={1}
-            className="mt-2 rounded-none"
+            className="mt-2 rounded-sm"
             value={values.stock}
             onChange={(event) => setField("stock", event.target.value)}
             disabled={submitting}
@@ -357,7 +357,7 @@ function VariantEditorForm({
           <Label htmlFor={fieldId("layout")}>Layout (optional)</Label>
           <Select
             id={fieldId("layout")}
-            className="mt-2 rounded-none"
+            className="mt-2 rounded-sm"
             value={values.layout}
             onChange={(event) => setField("layout", event.target.value)}
             disabled={submitting}
@@ -376,7 +376,7 @@ function VariantEditorForm({
           <Label htmlFor={fieldId("switchType")}>Switch (optional)</Label>
           <Select
             id={fieldId("switchType")}
-            className="mt-2 rounded-none"
+            className="mt-2 rounded-sm"
             value={values.switchType}
             onChange={(event) => setField("switchType", event.target.value)}
             disabled={submitting}
@@ -395,7 +395,7 @@ function VariantEditorForm({
           <Label htmlFor={fieldId("imageUrl")}>Image URL (optional)</Label>
           <Input
             id={fieldId("imageUrl")}
-            className="mt-2 rounded-none"
+            className="mt-2 rounded-sm"
             value={values.imageUrl}
             onChange={(event) => setField("imageUrl", event.target.value)}
             disabled={submitting}
@@ -417,7 +417,7 @@ function VariantEditorForm({
       {formError && (
         <p
           role="alert"
-          className="border border-red-600/30 bg-red-600/5 px-3 py-2 text-sm text-red-600 dark:text-red-400"
+          className="border border-red-600/30 bg-red-600/5 px-3 py-2 text-sm text-red-600 dark:text-red-400 rounded-sm"
         >
           {formError}
         </p>
@@ -428,7 +428,7 @@ function VariantEditorForm({
           type="submit"
           variant="solid"
           size="sm"
-          className="rounded-none"
+          className="rounded-sm"
           disabled={submitting}
         >
           {submitting && <Loader2 className="animate-spin" aria-hidden="true" />}
@@ -442,7 +442,7 @@ function VariantEditorForm({
           type="button"
           variant="outline"
           size="sm"
-          className="rounded-none"
+          className="rounded-sm"
           onClick={onCancel}
           disabled={submitting}
         >
@@ -538,7 +538,7 @@ export function VariantManager({
   return (
     <section
       aria-labelledby="variants-heading"
-      className="border border-border bg-surface/30 p-5 sm:p-6"
+      className="border border-border bg-surface/30 p-5 sm:p-6 rounded-sm"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
@@ -554,7 +554,7 @@ export function VariantManager({
           type="button"
           variant="outline"
           size="sm"
-          className="rounded-none"
+          className="rounded-sm"
           onClick={() => {
             setFormNonce((nonce) => nonce + 1);
             setFormState({ mode: "new" });
@@ -569,7 +569,7 @@ export function VariantManager({
       {actionError && (
         <p
           role="alert"
-          className="mt-4 border border-red-600/30 bg-red-600/5 px-3 py-2 text-sm text-red-600 dark:text-red-400"
+          className="mt-4 border border-red-600/30 bg-red-600/5 px-3 py-2 text-sm text-red-600 dark:text-red-400 rounded-sm"
         >
           {actionError}
         </p>
@@ -587,14 +587,14 @@ export function VariantManager({
       {error ? (
         <div
           role="alert"
-          className="mt-4 border border-red-600/30 bg-red-600/5 p-4 text-sm"
+          className="mt-4 border border-red-600/30 bg-red-600/5 p-4 text-sm rounded-sm"
         >
           <p className="text-muted-foreground">{error}</p>
           <Button
             type="button"
             variant="outline"
             size="sm"
-            className="mt-3 rounded-none"
+            className="mt-3 rounded-sm"
             onClick={() => setReloadKey((key) => key + 1)}
           >
             Try again
@@ -610,7 +610,7 @@ export function VariantManager({
           Loading variants…
         </p>
       ) : variants.length === 0 ? (
-        <div className="mt-4 border border-dashed border-border px-5 py-8 text-center">
+        <div className="mt-4 border border-dashed border-border px-5 py-8 text-center rounded-sm">
           <p className="text-sm font-medium">No variants yet</p>
           <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
             Add a variant with a unique SKU and stock so this product can be
@@ -618,7 +618,7 @@ export function VariantManager({
           </p>
         </div>
       ) : (
-        <div className="mt-4 overflow-x-auto border border-border">
+        <div className="mt-4 overflow-x-auto border border-border rounded-sm">
           <table className="w-full min-w-[44rem] border-collapse text-sm">
             <caption className="sr-only">
               Variants for {product.name}
@@ -723,7 +723,7 @@ function VariantRow({
           {variant.color && HEX_COLOR.test(variant.color) && (
             <span
               aria-hidden="true"
-              className="inline-block size-3.5 shrink-0 border border-border"
+              className="inline-block size-3.5 shrink-0 border border-border rounded-sm"
               style={{ backgroundColor: variant.color }}
             />
           )}
@@ -764,7 +764,7 @@ function VariantRow({
                 type="button"
                 variant="outline"
                 size="sm"
-                className="rounded-none border-red-600/40 text-red-600 hover:border-red-600 dark:text-red-400"
+                className="rounded-sm border-red-600/40 text-red-600 hover:border-red-600 dark:text-red-400"
                 onClick={onConfirmDeactivate}
                 disabled={deactivating}
               >
@@ -777,7 +777,7 @@ function VariantRow({
                 type="button"
                 variant="outline"
                 size="sm"
-                className="rounded-none"
+                className="rounded-sm"
                 onClick={onCancelDeactivate}
                 disabled={deactivating}
               >
@@ -790,7 +790,7 @@ function VariantRow({
                 type="button"
                 variant="outline"
                 size="sm"
-                className="rounded-none"
+                className="rounded-sm"
                 onClick={onEdit}
               >
                 Edit
@@ -799,7 +799,7 @@ function VariantRow({
                 type="button"
                 variant="outline"
                 size="sm"
-                className="rounded-none"
+                className="rounded-sm"
                 onClick={onAskDeactivate}
               >
                 Deactivate
