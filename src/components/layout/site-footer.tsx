@@ -1,7 +1,12 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
-import { siteConfig, footerColumns, legalLinks } from "@/data/site-content";
+import {
+  siteConfig,
+  footerColumns,
+  legalLinks,
+  socialLinks,
+} from "@/data/site-content";
 
 const linkClass =
   "group inline-flex min-h-9 items-center text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:outline-none focus-visible:text-foreground focus-visible:underline";
@@ -9,7 +14,6 @@ const linkClass =
 export function SiteFooter() {
   const shopColumn = footerColumns.find((column) => column.title === "Shop");
   const supportColumn = footerColumns.find((column) => column.title === "Support");
-  const companyColumn = footerColumns.find((column) => column.title === "Company");
 
   return (
     <footer
@@ -42,9 +46,26 @@ export function SiteFooter() {
           {supportColumn && (
             <FooterColumn title="Customer care" links={supportColumn.links} />
           )}
-          {companyColumn && (
-            <FooterColumn title="Company" links={companyColumn.links} />
-          )}
+          <nav aria-label="Social media">
+            <h3 className="mb-4 text-[14px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+              Social media
+            </h3>
+            <ul className="space-y-1">
+              {socialLinks.map(({ label, href, icon: Icon }) => (
+                <li key={label}>
+                  <Link
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${linkClass} w-full gap-2`}
+                  >
+                    <Icon className="size-4" aria-hidden="true" />
+                    <span>{label}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </div>
 

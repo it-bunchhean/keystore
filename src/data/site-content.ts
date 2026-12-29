@@ -64,29 +64,14 @@ export const footerColumns = [
     title: "Shop",
     links: [
       { label: "All keyboards", href: "/shop" },
-      { label: "Core 65", href: "/shop/core-65" },
-      { label: "Pro 75", href: "/shop/pro-75" },
-      { label: "Air 60", href: "/shop/air-60" },
       { label: "Compare models", href: "/compare" },
     ],
   },
   {
     title: "Support",
     links: [
-      { label: "Help center", href: "/support" },
       { label: "Shipping", href: "/support/shipping" },
       { label: "Returns & refunds", href: "/support/returns" },
-      { label: "Warranty", href: "/support/warranty" },
-      { label: "Contact us", href: "/contact" },
-    ],
-  },
-  {
-    title: "Company",
-    links: [
-      { label: "About us", href: "/about" },
-      { label: "Blog", href: "/blog" },
-      { label: "Careers", href: "/careers" },
-      { label: "Press", href: "/press" },
     ],
   },
 ] as const;

@@ -75,7 +75,7 @@ export function CartView({ products }: { products: Product[] }) {
             >
               <Link
                 href={`/shop/${product.slug}`}
-                className="w-28 shrink-0 overflow-hidden rounded-none sm:w-36"
+                className="w-28 shrink-0 overflow-hidden rounded-sm sm:w-36"
               >
                 <KeyboardImage
                   src={product.images[0]}
@@ -131,7 +131,7 @@ export function CartView({ products }: { products: Product[] }) {
 
       <aside
         aria-labelledby="summary-heading"
-        className="h-fit rounded-none border border-border p-6 shadow-soft lg:sticky lg:top-24"
+        className="h-fit rounded-sm border border-border p-6 lg:sticky lg:top-24"
       >
         <h2 id="summary-heading" className="font-medium">
           Order summary

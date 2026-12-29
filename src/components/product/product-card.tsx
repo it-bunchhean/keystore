@@ -4,7 +4,6 @@ import { Badge } from "@/components/ui/badge";
 import { formatPrice } from "@/lib/format";
 import type { Product } from "@/types";
 import { QuickAddButton } from "./quick-add-button";
-import { ProductWishlistButton } from "./product-wishlist-button";
 
 export function ProductCard({ product }: { product: Product }) {
   const colorway = product.colorways[0];
@@ -40,9 +39,6 @@ export function ProductCard({ product }: { product: Product }) {
             )}
           </div>
         </Link>
-        <div className="absolute right-2 top-2">
-          <ProductWishlistButton name={product.name} />
-        </div>
       </div>
 
       <div className="mt-3 flex items-start justify-between gap-2">

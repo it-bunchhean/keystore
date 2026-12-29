@@ -37,7 +37,7 @@ export function ProductDetail({ product }: { product: Product }) {
           title={`${product.name} in ${colorway.name}`}
           priority
           sizes="(min-width: 1024px) 56vw, 100vw"
-          className="aspect-[5/4] rounded-none"
+          className="aspect-[5/4] rounded-sm"
         />
         {product.images[1] && (
           <KeyboardImage

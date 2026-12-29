@@ -87,7 +87,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
                 <ArrowUpRight className="size-3.5" aria-hidden="true" />
               </Link>
               <div className="flex items-center gap-2 border-l border-border pl-3">
-                <span className="flex size-8 items-center justify-center bg-foreground text-[11px] font-medium text-background">
+                <span className="flex size-8 items-center justify-center bg-foreground text-base rounded-sm font-medium text-background">
                   {getInitials(user.name)}
                 </span>
                 <span className="hidden text-sm font-medium sm:block">
@@ -99,7 +99,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
         </header>
 
         <main id="main" className="flex-1 px-5 py-8 sm:px-8 lg:px-10 lg:py-10">
-          <div className="mx-auto w-full max-w-6xl">{children}</div>
+          <div className="mx-auto w-full max-w-[90rem]">{children}</div>
         </main>
       </div>
     </div>
