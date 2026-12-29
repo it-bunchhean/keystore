@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Menu, Search, ShoppingBag, X, User } from "lucide-react";
+import { Menu, Search, ShoppingBag, X, User, ChevronDown } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { UserMenu } from "@/components/account/user-menu";
 import { AuthDialog } from "@/components/auth/auth-dialog";
@@ -189,10 +189,10 @@ export function SiteHeader({ user }: SiteHeaderProps) {
 
       <nav aria-label="Shop collections" className="hidden border-t border-neutral-200 lg:block">
         <ul className="mx-auto flex h-10 max-w-[1600px] items-center gap-8 px-[4%] text-[13px]">
-          <li><Link href="/#new" className="hover:underline">New In ▾</Link></li>
-          <li><Link href="/#categories" className="hover:underline">Layouts ▾</Link></li>
-          <li><Link href="/#categories" className="hover:underline">Accessories ▾</Link></li>
-          <li><Link href="/#more" className="hover:underline">Collections ▾</Link></li>
+          <li><Link href="/#new" className="hover:underline">New In </Link></li>
+          <li><Link href="/#categories" className="hover:underline">Layouts </Link></li>
+          <li><Link href="/#categories" className="hover:underline">Accessories </Link></li>
+          <li><Link href="/#more" className="hover:underline">Collections </Link></li>
         </ul>
       </nav>
 

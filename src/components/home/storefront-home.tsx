@@ -100,7 +100,7 @@ export function StorefrontHome({ products }: StorefrontHomeProps) {
           aria-label="Shop by category"
           className="scrollbar-none mt-3 flex gap-1 overflow-x-auto pb-1"
         >
-          {categories.map(({ label, image }) => (
+          {categories.map(({ label, image })=> (
             <button
               key={label}
               type="button"
