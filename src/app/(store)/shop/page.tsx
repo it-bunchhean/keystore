@@ -4,7 +4,7 @@ import { ShopBrowser } from "@/components/shop/shop-browser";
 import { productService } from "@/services";
 
 export const metadata: Metadata = {
-  title: "Shop",
+  title: "Shop · KeyStore",
   description:
     "Browse the full KeyStore collection of premium mechanical keyboards.",
 };
